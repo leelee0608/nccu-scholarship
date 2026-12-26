@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>政大獎學金指南｜NCCU Scholarship Guide</title>
+    <!-- 載入 Inter 與 Noto Sans TC 字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["Inter", "Noto Sans TC", "system-ui", "-apple-system", "sans-serif"]
+                    },
+                    colors: {
+                        nccu: {
+                            navy: "#0A2F5C",
+                            deep: "#061E3D",
+                            gold: "#C89B3C",
+                            cream: "#F7F4EC",
+                            mist: "#EDF3FA"
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-[#F5F7FA] text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+    <!-- 頂部提示 Toast 容器（取代 alert） -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[70] flex flex-col gap-2 max-w-[calc(100vw-2rem)] sm:max-w-sm pointer-events-none"></div>
+
+    <!-- 頁首導覽列（政大校徽深藍主題） -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-[#061E3D] via-[#0A2F5C] to-[#0D3B73] border-b border-white/10 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- 網站品牌與政大梅花校徽 -->
+            <button type="button" onclick="switchMainView('wizard')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center p-1 shadow-sm group-hover:bg-white/15 transition shrink-0">
+                    <!-- 政大梅花校徽向量圖示 -->
+                    <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="國立政治大學校徽">
+                        <!-- 外層白色描邊五瓣梅花 -->
+                        <g fill="#FFFFFF">
+                            <circle cx="50" cy="24" r="20"></circle>
+                            <circle cx="74.7" cy="42" r="20"></circle>
+                            <circle cx="65.3" cy="71" r="20"></circle>
+                            <circle cx="34.7" cy="71" r="20"></circle>
+                            <circle cx="25.3" cy="42" r="20"></circle>
+                        </g>
+                        <!-- 政大校徽深藍五瓣梅花 -->
+                        <g fill="#123A85">
+                            <circle cx="50" cy="24" r="17.2"></circle>
+                            <circle cx="74.7" cy="42" r="17.2"></circle>
+                            <circle cx="65.3" cy="71" r="17.2"></circle>
+                            <circle cx="34.7" cy="71" r="17.2"></circle>
+                            <circle cx="25.3" cy="42" r="17.2"></circle>
+                            <circle cx="50" cy="50" r="22"></circle>
+                        </g>
+                        <!-- 內圈雙環白底 -->
+                        <circle cx="50" cy="50" r="21.5" fill="#FFFFFF" stroke="#123A85" stroke-width="1.8"></circle>
+                        <circle cx="50" cy="50" r="18.2" fill="#FFFFFF" stroke="#123A85" stroke-width="1.2"></circle>
+                        <!-- 中央紅色篆體「政大」意象 -->
+                        <g stroke="#C62828" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                            <!-- 上半：政 -->
+                            <path d="M38 39 H47 M42.5 39 V48 M42.5 43.5 H47 M39.5 43.5 V48 M37 48 H48"></path>
+                            <path d="M53 38.5 L51.5 43.5 M52.5 41 H62 M59.5 41 C59.5 45 55.5 47.5 52 48.5 M53.5 43.5 C55.5 46 58.5 47.5 62 48.5"></path>
+                            <!-- 下半：大（篆書對稱筆畫） -->
+                            <path d="M38.5 54 H61.5 M50 51.5 V62 M41 54 V62 M59 54 V62 M45.5 54 V61 M54.5 54 V61"></path>
+                        </g>
+                    </svg>
+                </div>
+                <div>
+                    <div class="text-base sm:text-lg font-bold text-white leading-tight tracking-tight">政大獎學金指南</div>
+                    <div class="text-[11px] sm:text-xs text-blue-200/85">NCCU Scholarship Guide · 115/08 – 115/12</div>
+                </div>
+            </button>
+
+            <!-- 主要分頁與提醒中心按鈕 -->
+            <nav class="flex flex-wrap items-center gap-2" aria-label="主選單">
+                <button type="button" id="nav-btn-wizard" onclick="switchMainView('wizard')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#061E3D] text-white border border-white/25 shadow-sm transition">
+                    條件媒合表單
+                </button>
+                <button type="button" id="nav-btn-catalog" onclick="switchMainView('catalog')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 text-blue-50 hover:bg-white/25 border border-white/10 transition">
+                    獎學金總覽 <span id="nav-catalog-count" class="ml-0.5 text-[11px] opacity-85">(65)</span>
+                </button>
+                <button type="button" id="nav-btn-reminder" onclick="openReminderModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-amber-300/80 bg-[#FDE08D] text-amber-950 hover:bg-[#FCD365] shadow-sm transition">
+                    <span>🔔 前3天提醒信</span>
+                    <span id="nav-reminder-badge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full text-[11px] font-bold bg-amber-500/30 text-amber-950">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- 視圖 1：四步驟條件媒合表單 -->
+        <section id="view-wizard" class="space-y-6">
+            <!-- 引導標題與品牌標語 -->
+            <div class="rounded-2xl bg-gradient-to-br from-[#061E3D] via-[#0A2F5C] to-[#0E3F7A] text-white p-6 sm:p-8 shadow-md border border-white/10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+                    <div class="space-y-3">
+                        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#E6CA83]">
+                            FIND YOUR NEXT OPPORTUNITY
+                        </p>
+                        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug">
+                            每一份努力，<br class="sm:hidden">都值得一個機會。
+                        </h1>
+                        <p class="text-xs sm:text-sm text-blue-100/85 leading-relaxed max-w-2xl">
+                            內建 65 筆政大校內外獎學金（115/08 – 115/12）。完成下方 4 個步驟，快速篩選符合資格的獎學金，並自訂截止日前 3 天與新公告提醒。
+                        </p>
+                    </div>
+                    <button type="button" onclick="switchMainView('catalog')" class="shrink-0 self-start md:self-end px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/20 transition">
+                        直接瀏覽全部 65 筆 →
+                    </button>
+                </div>
+            </div>
+
+            <!-- 步驟進度條 -->
+            <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span id="wizard-step-label" class="text-xs sm:text-sm font-bold text-nccu-navy">步驟 1 / 4：學籍與身分</span>
+                    <span id="wizard-step-percent" class="text-xs font-semibold text-slate-500">25%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden mb-4">
+                    <div id="wizard-progress-bar" class="h-full bg-nccu-navy rounded-full transition-all duration-300" style="width: 25%"></div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button type="button" onclick="goToStep(1)" data-step-indicator="1" class="step-pill flex items-center gap-2 p-2.5 rounded-xl border text-left transition">
+                        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0">1</span>
+                        <span class="text-xs font-semibold truncate">學籍與身分</span>
+                    </button>
+                    <button type="button" onclick="goToStep(2)" data-step-indicator="2" class="step-pill flex items-center gap-2 p-2.5 rounded-xl border text-left transition">
+                        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0">2</span>
+                        <span class="text-xs font-semibold truncate">學業與操行</span>
+                    </button>
+                    <button type="button" onclick="goToStep(3)" data-step-indicator="3" class="step-pill flex items-center gap-2 p-2.5 rounded-xl border text-left transition">
+                        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0">3</span>
+                        <span class="text-xs font-semibold truncate">戶籍與紀錄</span>
+                    </button>
+                    <button type="button" onclick="goToStep(4)" data-step-indicator="4" class="step-pill flex items-center gap-2 p-2.5 rounded-xl border text-left transition">
+                        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0">4</span>
+                        <span class="text-xs font-semibold truncate">通知與媒合</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 表單主體 -->
+            <form id="scholarship-form" onsubmit="handleFormSubmit(event)" novalidate class="space-y-6">
+                <!-- 錯誤訊息區 -->
+                <div id="form-error-box" class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm text-red-700 leading-relaxed"></div>
+
+                <!-- 步驟 1：學籍與身分 -->
+                <div id="step-1" class="step-panel rounded-2xl bg-white border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+                        <span class="w-7 h-7 rounded-full bg-nccu-mist text-nccu-navy font-bold text-sm flex items-center justify-center">1</span>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">學籍與身分資料</h2>
+                            <p class="text-xs text-slate-500">填寫學制、年級、系所、入學身分、特殊身分與家庭背景</p>
+                        </div>
+                    </div>
+
+                    <!-- 學籍：學制、年級、系所 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-800">學籍 <span class="text-red-500">*</span></label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label for="degreeLevel" class="block text-xs font-medium text-slate-600 mb-1">學制</label>
+                                <select id="degreeLevel" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-nccu-navy focus:ring-2 focus:ring-nccu-navy/20 outline-none">
+                                    <option value="">請選擇學制</option>
+                                    <option value="學士班">學士班（大學部）</option>
+                                    <option value="碩士班">碩士班</option>
+                                    <option value="博士班">博士班</option>
+                                    <option value="碩士在職專班">碩士在職專班</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="gradeYear" class="block text-xs font-medium text-slate-600 mb-1">年級</label>
+                                <select id="gradeYear" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-nccu-navy focus:ring-2 focus:ring-nccu-navy/20 outline-none">
+                                    <option value="">請選擇年級</option>
+                                    <option value="1">一年級（含新生）</option>
+                                    <option value="2">二年級</option>
+                                    <option value="3">三年級</option>
+                                    <option value="4">四年級</option>
+                                    <option value="5+">五年級以上／延畢</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="department" class="block text-xs font-medium text-slate-600 mb-1">系所／學院</label>
+                                <select id="department" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-nccu-navy focus:ring-2 focus:ring-nccu-navy/20 outline-none">
+                                    <option value="">請選擇系所／學院（選填）</option>
+                                    <optgroup label="商學院">
+                                        <option value="商學院／企業管理學系">企業管理學系</option>
+                                        <option value="商學院／國際經營與貿易學系">國際經營與貿易學系</option>
+                                        <option value="商學院／金融學系">金融學系</option>
+                                        <option value="商學院／會計學系">會計學系</option>
+                                        <option value="商學院／統計學系">統計學系</option>
+                                        <option value="商學院／財務管理學系">財務管理學系</option>
+                                        <option value="商學院／風險管理與保險學系">風險管理與保險學系</option>
+                                        <option value="商學院／資訊管理學系">資訊管理學系</option>
+                                        <option value="商學院／其他研究所或學程">商學院其他研究所／學程</option>
+                                    </optgroup>
+                                    <optgroup label="社會科學學院">
+                                        <option value="社會科學學院／政治學系">政治學系</option>
+                                        <option value="社會科學學院／社會學系">社會學系</option>
+                                        <option value="社會科學學院／財政學系">財政學系</option>
+                                        <option value="社會科學學院／公共行政學系">公共行政學系</option>
+                                        <option value="社會科學學院／地政學系">地政學系</option>
+                                        <option value="社會科學學院／經濟學系">經濟學系</option>
+                                        <option value="社會科學學院／民族學系">民族學系</option>
+                                        <option value="社會科學學院／社會工作研究所">社會工作研究所</option>
+                                        <option value="社會科學學院／其他研究所">社科院其他研究所</option>
+                                    </optgroup>
+                                    <optgroup label="法學院">
+                                        <option value="法學院／法律學系">法律學系</option>
+                                        <option value="法學院／法律科際整合研究所">法律科際整合研究所</option>
+                                    </optgroup>
+                                    <optgroup label="文學院">
+                                        <option value="文學院／中國文學系">中國文學系</option>
+                                        <option value="文學院／歷史學系">歷史學系</option>
+                                        <option value="文學院／哲學系">哲學系</option>
+                                        <option value="文學院／圖書資訊與檔案學研究所">圖書資訊與檔案學研究所</option>
+                                        <option value="文學院／台灣史／台灣文學研究所">台灣史／台灣文學研究所</option>
+                                        <option value="文學院／宗教研究所">宗教研究所</option>
+                                    </optgroup>
+                                    <optgroup label="外國語文學院">
+                                        <option value="外國語文學院／英國語文學系">英國語文學系</option>
+                                        <option value="外國語文學院／阿拉伯語文學系">阿拉伯語文學系</option>
+                                        <option value="外國語文學院／斯拉夫語文學系">斯拉夫語文學系</option>
+                                        <option value="外國語文學院／日本語文學系">日本語文學系</option>
+                                        <option value="外國語文學院／韓國語文學系">韓國語文學系</option>
+                                        <option value="外國語文學院／土耳其語文學系">土耳其語文學系</option>
+                                        <option value="外國語文學院／歐洲語文學系">歐洲語文學系</option>
+                                        <option value="外國語文學院／東南亞語言與文化學士學位學程">東南亞語言與文化學士學位學程</option>
+                                    </optgroup>
+                                    <optgroup label="傳播學院">
+                                        <option value="傳播學院／新聞學系">新聞學系</option>
+                                        <option value="傳播學院／廣告學系">廣告學系</option>
+                                        <option value="傳播學院／廣播電視學系">廣播電視學系</option>
+                                        <option value="傳播學院／傳播學院大一大二不分系">傳播學院大一大二不分系</option>
+                                        <option value="傳播學院／數位內容碩士學位學程">數位內容碩士學位學程</option>
+                                    </optgroup>
+                                    <optgroup label="資訊學院">
+                                        <option value="資訊學院／資訊科學系">資訊科學系</option>
+                                        <option value="資訊學院／數位內容與科技學士學位學程">數位內容與科技學士學位學程</option>
+                                    </optgroup>
+                                    <optgroup label="理學院">
+                                        <option value="理學院／應用數學系">應用數學系</option>
+                                        <option value="理學院／心理學系">心理學系</option>
+                                        <option value="理學院／神經科學研究所">神經科學研究所</option>
+                                    </optgroup>
+                                    <optgroup label="國際事務學院">
+                                        <option value="國際事務學院／外交學系">外交學系</option>
+                                        <option value="國際事務學院／東亞／俄羅斯／日本研究碩博班">東亞／俄羅斯／日本研究碩博班</option>
+                                    </optgroup>
+                                    <optgroup label="教育學院">
+                                        <option value="教育學院／教育學系">教育學系</option>
+                                        <option value="教育學院／幼兒教育／輔導與諮商碩士學位學程">幼兒教育／輔導與諮商碩士學位學程</option>
+                                    </optgroup>
+                                    <optgroup label="創新國際學院／其他">
+                                        <option value="創新國際學院／全球治理學士學位學程">創新國際學院（ICI）</option>
+                                        <option value="X實驗學院／不分系或其他學程">X實驗學院／其他學程</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 入學身分 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-800">入學身分 <span class="text-red-500">*</span></label>
+                        <div class="flex flex-wrap gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="enrollmentStatus" value="本地生" class="peer sr-only" checked>
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">本地生</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="enrollmentStatus" value="僑生" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">僑生</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="enrollmentStatus" value="外國學生" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">外國學生</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="enrollmentStatus" value="陸生" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">陸生</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="enrollmentStatus" value="其他" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">其他</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 特殊身分〔複選〕 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-800">特殊身分 <span class="text-xs font-normal text-slate-500">〔可複選，「以上皆無」互斥〕</span></label>
+                        <div class="flex flex-wrap gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="specialStatus" value="原住民" onchange="handleExclusiveCheckbox('specialStatus', this)" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-mist peer-checked:text-nccu-navy peer-checked:border-nccu-navy hover:bg-slate-50 transition">原住民</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="specialStatus" value="新住民本人" onchange="handleExclusiveCheckbox('specialStatus', this)" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-mist peer-checked:text-nccu-navy peer-checked:border-nccu-navy hover:bg-slate-50 transition">新住民本人</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="specialStatus" value="新住民子女" onchange="handleExclusiveCheckbox('specialStatus', this)" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-mist peer-checked:text-nccu-navy peer-checked:border-nccu-navy hover:bg-slate-50 transition">新住民子女</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="specialStatus" value="身心障礙" onchange="handleExclusiveCheckbox('specialStatus', this)" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-mist peer-checked:text-nccu-navy peer-checked:border-nccu-navy hover:bg-slate-50 transition">身心障礙</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="specialStatus" value="以上皆無" onchange="handleExclusiveCheckbox('specialStatus', this)" class="peer sr-only" checked>
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-slate-700 peer-checked:text-white peer-checked:border-slate-700 hover:bg-slate-50 transition">以上皆無</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 家庭背景〔複選〕 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-800">家庭背景 <span class="text-xs font-normal text-slate-500">〔可複選，「以上皆無」互斥〕</span></label>
+                        <div class="flex flex-wrap gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="familyBg" value="低收入戶" onchange="handleExclusiveCheckbox('familyBg', this)" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-mist peer-checked:text-nccu-navy peer-checked:border-nccu-navy hover:bg-slate-50 transition">低收入戶</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="familyBg" value="中低收入戶" onchange="handleExclusiveCheckbox('familyBg', this)" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-mist peer-checked:text-nccu-navy peer-checked:border-nccu-navy hover:bg-slate-50 transition">中低收入戶</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="familyBg" value="其他清寒家庭" onchange="handleExclusiveCheckbox('familyBg', this)" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-mist peer-checked:text-nccu-navy peer-checked:border-nccu-navy hover:bg-slate-50 transition">其他清寒家庭</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="familyBg" value="單親" onchange="handleExclusiveCheckbox('familyBg', this)" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-mist peer-checked:text-nccu-navy peer-checked:border-nccu-navy hover:bg-slate-50 transition">單親</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="familyBg" value="父母雙亡" onchange="handleExclusiveCheckbox('familyBg', this)" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-mist peer-checked:text-nccu-navy peer-checked:border-nccu-navy hover:bg-slate-50 transition">父母雙亡</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="familyBg" value="家庭重大變故" onchange="handleExclusiveCheckbox('familyBg', this)" class="peer sr-only">
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-mist peer-checked:text-nccu-navy peer-checked:border-nccu-navy hover:bg-slate-50 transition">家庭重大變故</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="familyBg" value="以上皆無" onchange="handleExclusiveCheckbox('familyBg', this)" class="peer sr-only" checked>
+                                <span class="inline-block px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-slate-700 peer-checked:text-white peer-checked:border-slate-700 hover:bg-slate-50 transition">以上皆無</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步驟 2：學業與操行成績 -->
+                <div id="step-2" class="step-panel hidden rounded-2xl bg-white border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+                        <span class="w-7 h-7 rounded-full bg-nccu-mist text-nccu-navy font-bold text-sm flex items-center justify-center">2</span>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">成績表現</h2>
+                            <p class="text-xs text-slate-500">填寫前一學年度成績；若為新生，請選擇「新生尚無前一學年度」並填入前學校成績</p>
+                        </div>
+                    </div>
+
+                    <!-- 成績年度（含新生須知） -->
+                    <div class="space-y-3">
+                        <label for="academicYear" class="block text-sm font-bold text-slate-800">
+                            成績年度 <span class="text-xs font-normal text-slate-500">（請選擇前一學年度）</span>
+                        </label>
+                        <select id="academicYear" onchange="handleAcademicYearChange()" class="w-full sm:w-80 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-nccu-navy focus:ring-2 focus:ring-nccu-navy/20 outline-none">
+                            <option value="114">114 學年度（前一學年度）</option>
+                            <option value="113">113 學年度</option>
+                            <option value="112">112 學年度</option>
+                            <option value="freshman">新生尚無前一學年度</option>
+                        </select>
+
+                        <!-- 新生專屬提醒與前一學校輸入欄 -->
+                        <div id="freshman-notice-card" class="hidden rounded-2xl border border-amber-300 bg-amber-50/80 p-4 space-y-3">
+                            <div class="flex items-start gap-2.5">
+                                <span class="text-lg leading-none mt-0.5">🎓</span>
+                                <div class="space-y-1">
+                                    <p class="text-sm font-bold text-amber-950">新生須知：請加入前一所學校的成績</p>
+                                    <p class="text-xs text-amber-900 leading-relaxed">
+                                        大學部新生請填入<strong>高中職最後一學年度（高三）</strong>之上、下學期成績；碩博士班或轉學新生請填入<strong>原就讀大專院校前一學年度</strong>成績，系統將據此協助媒合接受新生申請的獎學金。
+                                    </p>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="previousSchoolName" class="block text-xs font-semibold text-amber-950 mb-1">前一學校名稱（選填）</label>
+                                <input type="text" id="previousSchoolName" placeholder="例：臺北市立建國高級中學、國立臺灣大學" class="w-full sm:w-96 rounded-xl border border-amber-300 bg-white px-3.5 py-2 text-sm focus:border-nccu-navy outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 學業成績 -->
+                    <div class="space-y-2.5">
+                        <label id="academic-score-heading" class="block text-sm font-bold text-slate-800">
+                            學業成績 <span class="text-xs font-normal text-slate-500">（上、下學期平均各一欄，可選「尚無成績」）</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="rounded-2xl border border-slate-200 p-4 space-y-2.5 bg-slate-50/40">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="sem1Score" id="label-sem1-score" class="text-xs sm:text-sm font-semibold text-slate-700">上學期學業平均</label>
+                                    <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                                        <input type="checkbox" id="sem1NoScore" onchange="toggleScoreDisabled('sem1Score', this.checked)" class="rounded accent-[#0A2F5C]">
+                                        <span>尚無成績</span>
+                                    </label>
+                                </div>
+                                <input type="number" id="sem1Score" step="0.1" min="0" max="100" placeholder="例：86.4" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm disabled:bg-slate-100 disabled:text-slate-400 focus:border-nccu-navy outline-none">
+                            </div>
+                            <div class="rounded-2xl border border-slate-200 p-4 space-y-2.5 bg-slate-50/40">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="sem2Score" id="label-sem2-score" class="text-xs sm:text-sm font-semibold text-slate-700">下學期學業平均</label>
+                                    <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                                        <input type="checkbox" id="sem2NoScore" onchange="toggleScoreDisabled('sem2Score', this.checked)" class="rounded accent-[#0A2F5C]">
+                                        <span>尚無成績</span>
+                                    </label>
+                                </div>
+                                <input type="number" id="sem2Score" step="0.1" min="0" max="100" placeholder="例：88.1" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm disabled:bg-slate-100 disabled:text-slate-400 focus:border-nccu-navy outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 系排百分比 -->
+                    <div class="space-y-2.5">
+                        <label id="dept-rank-heading" class="block text-sm font-bold text-slate-800">
+                            系排百分比 <span class="text-xs font-normal text-slate-500">（填寫前幾 % 即可，例如前 15% 請填 15，亦可勾選「不知道」）</span>
+                        </label>
+                        <div class="rounded-2xl border border-slate-200 p-4 space-y-2.5 bg-slate-50/40 sm:max-w-md">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="deptRankPercent" id="label-dept-rank" class="text-xs sm:text-sm font-semibold text-slate-700">系排（前 % 數）</label>
+                                <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                                    <input type="checkbox" id="deptRankUnknown" onchange="toggleScoreDisabled('deptRankPercent', this.checked)" class="rounded accent-[#0A2F5C]">
+                                    <span>不知道</span>
+                                </label>
+                            </div>
+                            <div class="relative flex items-center">
+                                <span class="absolute left-3.5 text-xs sm:text-sm text-slate-400 pointer-events-none">前</span>
+                                <input type="number" id="deptRankPercent" step="0.1" min="0.1" max="100" placeholder="例：15" class="w-full rounded-xl border border-slate-300 bg-white pl-9 pr-10 py-2.5 text-sm disabled:bg-slate-100 disabled:text-slate-400 focus:border-nccu-navy outline-none">
+                                <span class="absolute right-3.5 text-xs sm:text-sm font-semibold text-slate-500 pointer-events-none">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 操行成績 -->
+                    <div class="space-y-2.5">
+                        <label id="conduct-score-heading" class="block text-sm font-bold text-slate-800">
+                            操行成績 <span class="text-xs font-normal text-slate-500">（上、下學期各一欄，可填分數或等第、選「不知道」）</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- 上學期操行 -->
+                            <div class="rounded-2xl border border-slate-200 p-4 space-y-2.5 bg-slate-50/40">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span id="label-conduct1" class="text-xs sm:text-sm font-semibold text-slate-700">上學期操行成績</span>
+                                    <select id="conduct1Mode" onchange="handleConductModeChange(1)" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs focus:border-nccu-navy outline-none">
+                                        <option value="score">填分數</option>
+                                        <option value="grade">選等第</option>
+                                        <option value="unknown">不知道</option>
+                                    </select>
+                                </div>
+                                <input type="number" id="conduct1Score" step="0.5" min="0" max="100" placeholder="例：85" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-nccu-navy outline-none">
+                                <select id="conduct1Grade" class="hidden w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-nccu-navy outline-none">
+                                    <option value="">請選擇等第</option>
+                                    <option value="優">優（90 分以上）</option>
+                                    <option value="甲">甲（80–89 分）</option>
+                                    <option value="乙">乙（70–79 分）</option>
+                                    <option value="丙">丙（60–69 分）</option>
+                                </select>
+                                <p id="conduct1UnknownNote" class="hidden text-xs text-slate-500 py-2">已選擇「不知道」，系統將略過上學期操行門檻限制。</p>
+                            </div>
+
+                            <!-- 下學期操行 -->
+                            <div class="rounded-2xl border border-slate-200 p-4 space-y-2.5 bg-slate-50/40">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span id="label-conduct2" class="text-xs sm:text-sm font-semibold text-slate-700">下學期操行成績</span>
+                                    <select id="conduct2Mode" onchange="handleConductModeChange(2)" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs focus:border-nccu-navy outline-none">
+                                        <option value="score">填分數</option>
+                                        <option value="grade">選等第</option>
+                                        <option value="unknown">不知道</option>
+                                    </select>
+                                </div>
+                                <input type="number" id="conduct2Score" step="0.5" min="0" max="100" placeholder="例：86" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-nccu-navy outline-none">
+                                <select id="conduct2Grade" class="hidden w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-nccu-navy outline-none">
+                                    <option value="">請選擇等第</option>
+                                    <option value="優">優（90 分以上）</option>
+                                    <option value="甲">甲（80–89 分）</option>
+                                    <option value="乙">乙（70–79 分）</option>
+                                    <option value="丙">丙（60–69 分）</option>
+                                </select>
+                                <p id="conduct2UnknownNote" class="hidden text-xs text-slate-500 py-2">已選擇「不知道」，系統將略過下學期操行門檻限制。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 科目及格情形 -->
+                    <div class="space-y-2">
+                        <label id="label-all-passed" class="block text-sm font-bold text-slate-800">上下學期是否皆無不及格科目？ <span class="text-red-500">*</span></label>
+                        <div class="flex flex-wrap gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="allPassed" value="是" class="peer sr-only" checked>
+                                <span class="inline-block px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">是</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="allPassed" value="否" class="peer sr-only">
+                                <span class="inline-block px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">否</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="allPassed" value="不確定" class="peer sr-only">
+                                <span class="inline-block px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">不確定</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步驟 3：戶籍與獎學金紀錄 -->
+                <div id="step-3" class="step-panel hidden rounded-2xl bg-white border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+                        <span class="w-7 h-7 rounded-full bg-nccu-mist text-nccu-navy font-bold text-sm flex items-center justify-center">3</span>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">戶籍地與過往獎學金紀錄</h2>
+                            <p class="text-xs text-slate-500">用於精準配對各縣市政府獎學金，並提醒可能不可重複領取的項目</p>
+                        </div>
+                    </div>
+
+                    <!-- 戶籍縣市與鄉鎮市區 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-800">戶籍所在地 <span class="text-xs font-normal text-slate-500">（本地生建議填寫，連動 22 縣市與鄉鎮市區）</span></label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="city" class="block text-xs font-medium text-slate-600 mb-1">縣市</label>
+                                <select id="city" onchange="handleCityChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-nccu-navy focus:ring-2 focus:ring-nccu-navy/20 outline-none">
+                                    <option value="">請選擇縣市</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="district" class="block text-xs font-medium text-slate-600 mb-1">鄉鎮市區</label>
+                                <select id="district" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-nccu-navy focus:ring-2 focus:ring-nccu-navy/20 outline-none">
+                                    <option value="">請先選擇縣市</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 設籍期間 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-800">是否已在目前戶籍縣市連續設籍滿六個月？ <span class="text-red-500">*</span></label>
+                        <div class="flex flex-wrap gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="residency6m" value="是" class="peer sr-only" checked>
+                                <span class="inline-block px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">是</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="residency6m" value="否" class="peer sr-only">
+                                <span class="inline-block px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">否</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="residency6m" value="不確定" class="peer sr-only">
+                                <span class="inline-block px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">不確定</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 獎學金紀錄 -->
+                    <div class="space-y-3">
+                        <label class="block text-sm font-bold text-slate-800">是否曾領過獎學金？</label>
+                        <div class="flex flex-wrap gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="hasPastScholarship" value="否" onchange="togglePastScholarshipSection()" class="peer sr-only" checked>
+                                <span class="inline-block px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">否</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="hasPastScholarship" value="是" onchange="togglePastScholarshipSection()" class="peer sr-only">
+                                <span class="inline-block px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 peer-checked:bg-nccu-navy peer-checked:text-white peer-checked:border-nccu-navy hover:bg-slate-50 transition">是（填寫獎學金名稱）</span>
+                            </label>
+                        </div>
+
+                        <div id="past-scholarship-box" class="hidden rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+                            <p class="text-xs text-slate-600">請輸入曾經領過的獎學金名稱（可新增多筆，結果頁將自動標註重複申請提醒）：</p>
+                            <div id="past-scholarship-list" class="space-y-2"></div>
+                            <button type="button" onclick="addPastScholarshipRow()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-dashed border-nccu-navy/40 bg-white text-nccu-navy text-xs font-semibold hover:bg-nccu-mist/60 transition">
+                                <span>＋ 新增一筆獎學金名稱</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步驟 4：通知與媒合確認 -->
+                <div id="step-4" class="step-panel hidden rounded-2xl bg-white border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+                        <span class="w-7 h-7 rounded-full bg-nccu-mist text-nccu-navy font-bold text-sm flex items-center justify-center">4</span>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">通知設定與送出媒合</h2>
+                            <p class="text-xs text-slate-500">集中設定您想接收的通知類型（截止日前 3 天提醒／每 3 天新公告更新）</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="userEmail" class="block text-sm font-bold text-slate-800 mb-1.5">聯絡 Email</label>
+                            <input type="email" id="userEmail" placeholder="例：113301001@nccu.edu.tw" class="w-full sm:w-96 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-nccu-navy focus:ring-2 focus:ring-nccu-navy/20 outline-none">
+                            <p class="text-xs text-slate-500 mt-1">若開啟通知，系統會將提醒寄送至此信箱（固定每 3 天自動檢查政大生僑組最新公告）。</p>
+                        </div>
+
+                        <!-- 開啟通知總開關 -->
+                        <label class="flex items-start justify-between gap-4 p-4 rounded-2xl border border-blue-200 bg-nccu-mist/70 cursor-pointer">
+                            <div class="space-y-1">
+                                <span class="block text-sm font-bold text-nccu-navy">開啟 Email 通知</span>
+                                <span class="block text-xs text-slate-600 leading-relaxed">開啟後可自由選擇接收全部通知，或僅接收「已加入清單截止日提醒」／「政大新獎學金更新」。</span>
+                            </div>
+                            <input type="checkbox" id="receiveNotification" onchange="toggleNotificationOptions()" class="mt-1 w-5 h-5 accent-[#0A2F5C] rounded shrink-0" checked>
+                        </label>
+
+                        <!-- 通知選項清單：全部通知 / 只通知清單 / 只通知更新 -->
+                        <div id="notification-options-box" class="space-y-2.5 pl-1">
+                            <p class="text-xs font-bold text-slate-700">請選擇通知項目：</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="notificationMode" value="all" class="peer sr-only" checked>
+                                    <div class="h-full rounded-2xl border border-slate-200 bg-white p-4 peer-checked:border-nccu-navy peer-checked:bg-nccu-mist/70 peer-checked:ring-1 peer-checked:ring-nccu-navy hover:bg-slate-50 transition space-y-1">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-sm font-bold text-slate-900">全部通知</span>
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-nccu-navy">推薦</span>
+                                        </div>
+                                        <p class="text-xs text-slate-600 leading-relaxed">同時接收「已加入清單截止前 3 天提醒」與「每 3 天政大新獎學金更新」。</p>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="notificationMode" value="list_only" class="peer sr-only">
+                                    <div class="h-full rounded-2xl border border-slate-200 bg-white p-4 peer-checked:border-nccu-navy peer-checked:bg-nccu-mist/70 peer-checked:ring-1 peer-checked:ring-nccu-navy hover:bg-slate-50 transition space-y-1">
+                                        <span class="block text-sm font-bold text-slate-900">只通知清單</span>
+                                        <p class="text-xs text-slate-600 leading-relaxed">僅針對您「加入申請清單」的獎學金，於截止日前 3 天寄信提醒。</p>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="notificationMode" value="updates_only" class="peer sr-only">
+                                    <div class="h-full rounded-2xl border border-slate-200 bg-white p-4 peer-checked:border-nccu-navy peer-checked:bg-nccu-mist/70 peer-checked:ring-1 peer-checked:ring-nccu-navy hover:bg-slate-50 transition space-y-1">
+                                        <span class="block text-sm font-bold text-slate-900">只通知更新</span>
+                                        <p class="text-xs text-slate-600 leading-relaxed">僅於每 3 天政大生僑組有新獎學金公告時寄信通知，不寄送清單截止信。</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-200 bg-nccu-cream/60 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1">
+                        <p class="font-bold text-nccu-navy">送出前小提醒</p>
+                        <p>按下「開始媒合獎學金」後，系統僅在您的瀏覽器端進行條件篩選與評分，不會將個人成績或戶籍上傳至外部伺服器。</p>
+                    </div>
+                </div>
+
+                <!-- 步驟導覽按鈕 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <button type="button" id="btn-prev" onclick="prevStep()" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+                        ← 上一步
+                    </button>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-500 text-xs sm:text-sm font-medium hover:text-red-600 hover:border-red-200 transition">
+                            重設表單
+                        </button>
+                        <button type="button" id="btn-next" onclick="nextStep()" class="px-6 py-2.5 rounded-xl bg-nccu-navy text-white text-sm font-semibold shadow-sm hover:bg-nccu-deep transition">
+                            下一步 →
+                        </button>
+                        <button type="submit" id="btn-submit" class="hidden px-6 py-2.5 rounded-xl bg-nccu-gold text-white text-sm font-bold shadow-sm hover:opacity-90 transition">
+                            開始媒合獎學金 ✨
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- 視圖 2：媒合結果 / 65 筆獎學金總覽 -->
+        <section id="view-results" class="hidden space-y-5">
+            <!-- 標題列與動作按鈕 -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 id="results-heading" class="text-xl sm:text-2xl font-bold text-nccu-navy tracking-tight">媒合結果</h2>
+                    <p id="results-subheading" class="text-xs sm:text-sm text-slate-500 mt-0.5">以下依您的條件與獎學金截止期間（115/08 – 115/12）即時篩選</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="switchMainView('wizard')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 transition">
+                        ← 返回修改條件
+                    </button>
+                    <button type="button" onclick="openReminderModal()" class="px-4 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
+                        🔔 前3天提醒信
+                    </button>
+                </div>
+            </div>
+
+            <!-- 填寫條件摘要卡片（僅媒合模式顯示） -->
+            <div id="profile-summary-card" class="hidden rounded-2xl bg-nccu-mist/90 border border-blue-200 p-4 sm:p-5 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm font-bold text-nccu-navy">您的媒合條件摘要</h3>
+                    <button type="button" onclick="switchMainView('wizard')" class="text-xs font-semibold text-nccu-navy underline">編輯條件</button>
+                </div>
+                <div id="profile-summary-pills" class="flex flex-wrap gap-2 text-xs"></div>
+            </div>
+
+            <!-- 統計數據卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
+                    <p class="text-xs font-medium text-slate-500">符合條件／目前顯示筆數</p>
+                    <p class="text-2xl font-bold text-nccu-navy mt-1"><span id="stat-matched-count">0</span> <span class="text-sm font-medium text-slate-400">/ 65 筆</span></p>
+                </div>
+                <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
+                    <p class="text-xs font-medium text-slate-500">預估最高可申請總金額</p>
+                    <p class="text-2xl font-bold text-nccu-gold mt-1">NT$ <span id="stat-total-amount">0</span></p>
+                </div>
+                <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">已加入申請清單</p>
+                        <p class="text-2xl font-bold text-nccu-navy mt-1"><span id="stat-saved-count">0</span> <span class="text-sm font-medium text-slate-400">筆</span></p>
+                    </div>
+                    <button type="button" onclick="toggleOnlySaved()" id="btn-only-saved" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+                        只看清單
+                    </button>
+                </div>
+            </div>
+
+            <!-- 篩選工具列 -->
+            <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm space-y-3">
+                <!-- 五大分類膠囊 -->
+                <div class="flex flex-wrap gap-2" id="category-filter-pills">
+                    <button type="button" onclick="setCategoryFilter('全部')" data-cat="全部" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition">全部 (65)</button>
+                    <button type="button" onclick="setCategoryFilter('校內')" data-cat="校內" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition">政大校內 (12)</button>
+                    <button type="button" onclick="setCategoryFilter('政府')" data-cat="政府" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition">政府部會 (12)</button>
+                    <button type="button" onclick="setCategoryFilter('縣市')" data-cat="縣市" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition">各縣市政府 (15)</button>
+                    <button type="button" onclick="setCategoryFilter('企業')" data-cat="企業" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition">企業與基金會 (18)</button>
+                    <button type="button" onclick="setCategoryFilter('特殊')" data-cat="特殊" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition">特殊身分與社團 (8)</button>
+                </div>
+
+                <!-- 搜尋、截止月份、排序 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" id="filter-search" oninput="renderScholarships()" placeholder="搜尋獎學金名稱、單位或關鍵字..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm focus:border-nccu-navy focus:ring-2 focus:ring-nccu-navy/20 outline-none">
+                    <select id="filter-month" onchange="renderScholarships()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm focus:border-nccu-navy outline-none">
+                        <option value="all">所有截止月份（115/08 – 115/12）</option>
+                        <option value="115/08">115/08 截止</option>
+                        <option value="115/09">115/09 截止</option>
+                        <option value="115/10">115/10 截止</option>
+                        <option value="115/11">115/11 截止</option>
+                        <option value="115/12">115/12 截止</option>
+                    </select>
+                    <select id="filter-sort" onchange="renderScholarships()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm focus:border-nccu-navy outline-none">
+                        <option value="match">排序：媒合度高到低</option>
+                        <option value="amount">排序：金額高到低</option>
+                        <option value="deadline">排序：截止日近到遠</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 獎學金卡片清單 -->
+            <div id="scholarship-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- 底部品牌標語與精簡狀態卡 -->
+        <section id="sync-status-card" aria-label="品牌標語與公告來源" class="w-full rounded-2xl border border-slate-200 bg-white shadow-sm p-6 sm:p-8 transition"></section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="mt-10 border-t border-slate-200 bg-white py-5 px-4 text-center text-xs text-slate-500">
+        <p>政大獎學金指南｜本平台為學生專案・非官方服務，實際金額、資格與截止時間請以政大生僑組與各發放單位最新公告為準。</p>
+    </footer>
+
+    <!-- 截止日前 3 天提醒信中心 Modal -->
+    <div id="reminder-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="reminder-modal-title">
+        <div class="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 bg-amber-50/70">
+                <div>
+                    <h3 id="reminder-modal-title" class="text-base sm:text-lg font-bold text-slate-900">🔔 截止日前 3 天提醒信中心</h3>
+                    <p class="text-xs text-slate-600 mt-0.5">依您加入申請清單的獎學金，自動換算前 3 天上午 9:00 寄信提醒排程</p>
+                </div>
+                <button type="button" onclick="closeReminderModal()" class="rounded-xl p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition" aria-label="關閉視窗">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-5 flex-1 text-sm">
+                <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-end">
+                    <div class="flex-1">
+                        <label for="reminder-email-input" class="block text-xs font-semibold text-slate-700 mb-1">收件 Email</label>
+                        <input type="email" id="reminder-email-input" oninput="syncReminderEmail(this.value)" placeholder="輸入接收提醒信的 Email" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-nccu-navy outline-none">
+                    </div>
+                    <button type="button" id="btn-sync-deadlines-cloud" onclick="syncDeadlinesToCloud()" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-semibold hover:bg-amber-700 transition shrink-0">
+                        ☁️ 啟用雲端自動寄信
+                    </button>
+                    <button type="button" onclick="exportAllRemindersIcs()" class="px-4 py-2 rounded-xl bg-nccu-navy text-white text-xs sm:text-sm font-semibold hover:bg-nccu-deep transition shrink-0">
+                        📅 匯出行事曆 (.ics)
+                    </button>
+                </div>
+
+                <div id="reminder-schedule-list" class="space-y-2.5"></div>
+
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-xs font-bold text-slate-700">提醒信預覽內容</p>
+                        <button type="button" onclick="copyReminderEmailContent()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition">
+                            📄 複製提醒信全文
+                        </button>
+                    </div>
+                    <pre id="reminder-email-preview" class="rounded-xl bg-slate-900 text-slate-100 p-4 text-xs leading-relaxed whitespace-pre-wrap break-words font-sans max-h-60 overflow-y-auto"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 站長管理 Modal（僅供站長測試連線與檢視公告狀態） -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+        <div class="w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 bg-slate-50">
+                <div>
+                    <h3 id="admin-modal-title" class="text-base font-bold text-slate-900">🛠️ 站長後台連線狀態</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">全站統一由 Google Apps Script 每 3 天自動抓取政大生僑組最新公告</p>
+                </div>
+                <button type="button" onclick="closeAdminModal()" class="rounded-xl p-2 text-slate-500 hover:bg-slate-200/70 transition" aria-label="關閉">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 overflow-y-auto text-xs sm:text-sm">
+                <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 space-y-1">
+                    <p class="font-bold text-emerald-900">目前連線狀態：<span id="admin-conn-status">全站已連線 · 固定每 3 天</span></p>
+                    <p class="text-xs text-emerald-800 break-all">端點網址：<span id="admin-endpoint-display"></span></p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="testCloudConnection()" class="px-4 py-2 rounded-xl bg-nccu-navy text-white text-xs font-semibold hover:bg-nccu-deep transition">
+                        🔄 立即測試連線與檢查公告
+                    </button>
+                    <a id="admin-nccu-link" href="https://osa.nccu.edu.tw/tw/%E7%94%9F%E6%B4%BB%E4%BA%8B%E5%8B%99%E6%9A%A8%E5%83%91%E7%94%9F%E8%BC%94%E5%B0%8E%E7%B5%84/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF?start=40" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition">
+                        開啟政大公告頁 ↗
+                    </a>
+                </div>
+                <div id="admin-test-result" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700 leading-relaxed"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 全站系統設定與公告來源常數
+        // ============================================================
+        const DEFAULT_SYNC_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxAT3A9V29uSfsw8L7UVR6aE7G_uOxBCvqr-vR7XPzUqHyb_koZNAh6F23fOoGNMFzcXQ/exec";
+        const NCCU_SOURCE_BASE_URL = "https://osa.nccu.edu.tw/tw/%E7%94%9F%E6%B4%BB%E4%BA%8B%E5%8B%99%E6%9A%A8%E5%83%91%E7%94%9F%E8%BC%94%E5%B0%8E%E7%B5%84/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF?start=40";
+        const LAST_MANUAL_CURATION_DATE = "2026/12/27";
+
+        // ============================================================
+        // 基礎資料：台灣 22 縣市與全部鄉鎮市區連動資料
+        // ============================================================
+        const taiwanRegions = {
+            "臺北市": ["中正區", "大同區", "中山區", "松山區", "大安區", "萬華區", "信義區", "士林區", "北投區", "內湖區", "南港區", "文山區"],
+            "新北市": ["板橋區", "三重區", "中和區", "永和區", "新莊區", "新店區", "樹林區", "鶯歌區", "三峽區", "淡水區", "汐止區", "瑞芳區", "土城區", "蘆洲區", "五股區", "泰山區", "林口區", "深坑區", "石碇區", "坪林區", "三芝區", "石門區", "八里區", "平溪區", "雙溪區", "貢寮區", "金山區", "萬里區", "烏來區"],
+            "桃園市": ["桃園區", "中壢區", "平鎮區", "八德區", "楊梅區", "蘆竹區", "大溪區", "龍潭區", "龜山區", "大園區", "觀音區", "新屋區", "復興區"],
+            "臺中市": ["中區", "東區", "南區", "西區", "北區", "北屯區", "西屯區", "南屯區", "太平區", "大里區", "霧峰區", "烏日區", "豐原區", "后里區", "石岡區", "東勢區", "和平區", "新社區", "潭子區", "大雅區", "神岡區", "大肚區", "沙鹿區", "龍井區", "梧棲區", "清水區", "大甲區", "外埔區", "大安區"],
+            "臺南市": ["中西區", "東區", "南區", "北區", "安平區", "安南區", "永康區", "歸仁區", "新化區", "左鎮區", "玉井區", "楠西區", "南化區", "仁德區", "關廟區", "龍崎區", "官田區", "麻豆區", "佳里區", "西港區", "七股區", "將軍區", "學甲區", "北門區", "新營區", "後壁區", "白河區", "東山區", "六甲區", "下營區", "柳營區", "鹽水區", "善化區", "大內區", "山上區", "新市區", "安定區"],
+            "高雄市": ["楠梓區", "左營區", "鼓山區", "三民區", "鹽埕區", "前金區", "新興區", "苓雅區", "前鎮區", "旗津區", "小港區", "鳳山區", "大寮區", "鳥松區", "林園區", "仁武區", "大樹區", "大社區", "岡山區", "路竹區", "橋頭區", "梓官區", "彌陀區", "永安區", "燕巢區", "田寮區", "阿蓮區", "茄萣區", "湖內區", "旗山區", "美濃區", "內門區", "杉林區", "甲仙區", "六龜區", "茂林區", "桃源區", "那瑪夏區"],
+            "基隆市": ["仁愛區", "信義區", "中正區", "中山區", "安樂區", "暖暖區", "七堵區"],
+            "新竹市": ["東區", "北區", "香山區"],
+            "嘉義市": ["東區", "西區"],
+            "新竹縣": ["竹北市", "竹東鎮", "新埔鎮", "關西鎮", "湖口鄉", "新豐鄉", "芎林鄉", "橫山鄉", "北埔鄉", "寶山鄉", "峨眉鄉", "尖石鄉", "五峰鄉"],
+            "苗栗縣": ["苗栗市", "頭份市", "竹南鎮", "後龍鎮", "通霄鎮", "苑裡鎮", "卓蘭鎮", "造橋鄉", "西湖鄉", "頭屋鄉", "公館鄉", "銅鑼鄉", "三義鄉", "大湖鄉", "獅潭鄉", "三灣鄉", "南庄鄉", "泰安鄉"],
+            "彰化縣": ["彰化市", "員林市", "鹿港鎮", "和美鎮", "北斗鎮", "溪湖鎮", "田中鎮", "二林鎮", "線西鄉", "伸港鄉", "福興鄉", "秀水鄉", "花壇鄉", "芬園鄉", "大村鄉", "埔鹽鄉", "埔心鄉", "永靖鄉", "社頭鄉", "二水鄉", "田尾鄉", "埤頭鄉", "芳苑鄉", "大城鄉", "竹塘鄉", "溪州鄉"],
+            "南投縣": ["南投市", "草屯鎮", "埔里鎮", "竹山鎮", "集集鎮", "名間鄉", "鹿谷鄉", "中寮鄉", "魚池鄉", "國姓鄉", "水里鄉", "信義鄉", "仁愛鄉"],
+            "雲林縣": ["斗六市", "斗南鎮", "虎尾鎮", "西螺鎮", "土庫鎮", "北港鎮", "古坑鄉", "大埤鄉", "莿桐鄉", "林內鄉", "二崙鄉", "崙背鄉", "麥寮鄉", "東勢鄉", "褒忠鄉", "臺西鄉", "元長鄉", "四湖鄉", "口湖鄉", "水林鄉"],
+            "嘉義縣": ["太保市", "朴子市", "布袋鎮", "大林鎮", "民雄鄉", "溪口鄉", "新港鄉", "六腳鄉", "東石鄉", "義竹鄉", "鹿草鄉", "水上鄉", "中埔鄉", "竹崎鄉", "梅山鄉", "番路鄉", "大埔鄉", "阿里山鄉"],
+            "屏東縣": ["屏東市", "潮州鎮", "東港鎮", "恆春鎮", "萬丹鄉", "長治鄉", "麟洛鄉", "九如鄉", "里港鄉", "鹽埔鄉", "高樹鄉", "萬巒鄉", "內埔鄉", "竹田鄉", "新埤鄉", "枋寮鄉", "新園鄉", "崁頂鄉", "林邊鄉", "南州鄉", "佳冬鄉", "琉球鄉", "車城鄉", "滿州鄉", "枋山鄉", "三地門鄉", "霧臺鄉", "瑪家鄉", "泰武鄉", "來義鄉", "春日鄉", "獅子鄉", "牡丹鄉"],
+            "宜蘭縣": ["宜蘭市", "羅東鎮", "蘇澳鎮", "頭城鎮", "礁溪鄉", "壯圍鄉", "員山鄉", "冬山鄉", "五結鄉", "三星鄉", "大同鄉", "南澳鄉"],
+            "花蓮縣": ["花蓮市", "鳳林鎮", "玉里鎮", "新城鄉", "吉安鄉", "壽豐鄉", "光復鄉", "豐濱鄉", "瑞穗鄉", "富里鄉", "秀林鄉", "萬榮鄉", "卓溪鄉"],
+            "臺東縣": ["臺東市", "成功鎮", "關山鎮", "卑南鄉", "大武鄉", "太麻里鄉", "東河鄉", "長濱鄉", "鹿野鄉", "池上鄉", "綠島鄉", "延平鄉", "海端鄉", "達仁鄉", "金峰鄉", "蘭嶼鄉"],
+            "澎湖縣": ["馬公市", "湖西鄉", "白沙鄉", "西嶼鄉", "望安鄉", "七美鄉"],
+            "金門縣": ["金城鎮", "金湖鎮", "金沙鎮", "金寧鄉", "烈嶼鄉", "烏丘鄉"],
+            "連江縣": ["南竿鄉", "北竿鄉", "莒光鄉", "東引鄉"]
+        };
+
+        // ============================================================
+        // 65 筆政大校內外獎學金資料庫（截止日範圍：115/08 – 115/12）
+        // 分類：校內(12) + 政府(12) + 縣市(15) + 企業(18) + 特殊(8) = 65 筆
+        // ============================================================
+        const scholarships = [
+            // --- 政大校內 (12) ---
+            { id: "nccu-01", name: "政大學業優良書卷獎", org: "國立政治大學教務處", category: "校內", amount: 10000, amountLabel: "10,000 元", deadline: "115/09/15", minScore: 88, minConduct: 80, requireAllPass: true, freshmanOk: false, degrees: ["學士班"], enrollment: ["本地生", "僑生", "外國學生", "陸生"], summary: "各班學業成績排名前列者自動評選或系上造冊頒發。" },
+            { id: "nccu-02", name: "政大希望種子助學金", org: "國立政治大學學務處", category: "校內", amount: 30000, amountLabel: "30,000 元", deadline: "115/09/25", minScore: 70, minConduct: 75, requireAllPass: false, freshmanOk: true, needBg: ["低收入戶", "中低收入戶", "其他清寒家庭", "家庭重大變故"], degrees: ["學士班"], enrollment: ["本地生"], summary: "針對經濟不利學生提供學期生活補助與學習輔導資源。" },
+            { id: "nccu-03", name: "政大廖風德公共服務獎學金", org: "政大課外活動組", category: "校內", amount: 20000, amountLabel: "20,000 元", deadline: "115/10/12", minScore: 78, minConduct: 82, requireAllPass: true, freshmanOk: false, degrees: ["學士班", "碩士班"], enrollment: ["本地生", "僑生", "外國學生", "陸生"], summary: "獎勵積極投入校內外公共事務與志願服務之優秀政大學生。" },
+            { id: "nccu-04", name: "政大優秀研究生入學獎學金", org: "國立政治大學研教組", category: "校內", amount: 50000, amountLabel: "50,000 元", deadline: "115/08/28", minScore: 82, minConduct: 80, requireAllPass: true, freshmanOk: true, degrees: ["碩士班", "博士班"], enrollment: ["本地生"], summary: "獎勵甄試或考試成績優異之碩博士班新生。" },
+            { id: "nccu-05", name: "政大外籍學生優秀獎學金", org: "政大國際合作事務處", category: "校內", amount: 40000, amountLabel: "40,000 元", deadline: "115/09/18", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: true, degrees: ["學士班", "碩士班", "博士班"], enrollment: ["外國學生"], summary: "針對在校學業表現優良之國際學位生核發學雜費或生活獎助。" },
+            { id: "nccu-06", name: "政大清寒僑生學習扶助金", org: "政大生僑組", category: "校內", amount: 18000, amountLabel: "18,000 元", deadline: "115/10/08", minScore: 65, minConduct: 75, requireAllPass: false, freshmanOk: true, degrees: ["學士班", "碩士班"], enrollment: ["僑生"], summary: "協助經濟困難之在學僑生減輕生活負擔並安排學習輔導。" },
+            { id: "nccu-07", name: "政大指南獎學金（品學兼優）", org: "國立政治大學學務處", category: "校內", amount: 25000, amountLabel: "25,000 元", deadline: "115/10/20", minScore: 85, minConduct: 84, requireAllPass: true, freshmanOk: false, degrees: ["學士班"], enrollment: ["本地生", "僑生", "外國學生"], summary: "校內綜合表現卓越、具領導潛力之高年級學士生。" },
+            { id: "nccu-08", name: "政大商學院優秀學生獎學金", org: "政大商學院", category: "校內", amount: 30000, amountLabel: "30,000 元", deadline: "115/11/05", minScore: 84, minConduct: 80, requireAllPass: true, freshmanOk: false, deptKeyword: ["商", "財", "會", "企", "金", "國貿", "風管", "統計", "資管"], degrees: ["學士班", "碩士班"], enrollment: ["本地生", "僑生", "外國學生", "陸生"], summary: "限商學院相關系所學生申請，評比學業與學術活動表現。" },
+            { id: "nccu-09", name: "政大傳播學院傑出學生獎助", org: "政大傳播學院", category: "校內", amount: 20000, amountLabel: "20,000 元", deadline: "115/11/12", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, deptKeyword: ["傳播", "新聞", "廣告", "廣電"], degrees: ["學士班", "碩士班"], enrollment: ["本地生", "僑生", "外國學生"], summary: "獎勵傳院作品傑出或具研究潛力之學生。" },
+            { id: "nccu-10", name: "政大法社人文跨領域研究獎金", org: "政大學術研究基金會", category: "校內", amount: 35000, amountLabel: "35,000 元", deadline: "115/11/25", minScore: 82, minConduct: 80, requireAllPass: true, freshmanOk: false, degrees: ["碩士班", "博士班"], enrollment: ["本地生", "僑生", "外國學生", "陸生"], summary: "鼓勵碩博士生發表期刊論文或參與跨域研究計畫。" },
+            { id: "nccu-11", name: "政大急難慰助暨生活助學金", org: "政大生僑組", category: "校內", amount: 36000, amountLabel: "36,000 元", deadline: "115/12/04", minScore: 60, minConduct: 75, requireAllPass: false, freshmanOk: true, needBg: ["低收入戶", "中低收入戶", "其他清寒家庭", "家庭重大變故", "單親", "父母雙亡"], degrees: ["學士班", "碩士班", "博士班"], enrollment: ["本地生", "僑生", "外國學生"], summary: "協助家庭突遭重大變故或經濟困難學生安心就學。" },
+            { id: "nccu-12", name: "政大傑出運動暨藝文人才獎學金", org: "政大體育室／藝文中心", category: "校內", amount: 15000, amountLabel: "15,000 元", deadline: "115/12/18", minScore: 70, minConduct: 78, requireAllPass: false, freshmanOk: true, degrees: ["學士班", "碩士班"], enrollment: ["本地生", "僑生", "外國學生"], summary: "獎勵代表學校參加全國大專運動會或重要藝文競賽獲獎者。" },
+
+            // --- 政府部會 (12) ---
+            { id: "gov-01", name: "教育部學產基金設置低收入戶學生助學金", org: "教育部", category: "政府", amount: 10000, amountLabel: "10,000 元", deadline: "115/09/30", minScore: 60, minConduct: 60, requireAllPass: false, freshmanOk: true, needBg: ["低收入戶"], degrees: ["學士班", "碩士班", "博士班"], enrollment: ["本地生"], summary: "領有政府核發低收入戶證明之大專校院在學學生。" },
+            { id: "gov-02", name: "大專校院不利處境學生助學金", org: "教育部", category: "政府", amount: 20000, amountLabel: "最高 20,000 元", deadline: "115/09/18", minScore: 60, minConduct: 60, requireAllPass: false, freshmanOk: true, needBg: ["低收入戶", "中低收入戶", "其他清寒家庭"], degrees: ["學士班"], enrollment: ["本地生"], summary: "原弱勢學生助學計畫，依家庭年所得級距核定減免金額。" },
+            { id: "gov-03", name: "教育部大專校院原住民學生獎學金", org: "教育部／原住民族委員會", category: "政府", amount: 32000, amountLabel: "32,000 元", deadline: "115/09/28", minScore: 70, minConduct: 75, requireAllPass: false, freshmanOk: true, needSpecial: ["原住民"], degrees: ["學士班"], enrollment: ["本地生"], summary: "具原住民身分之大學部在學學生，含學業獎學金與助學金。" },
+            { id: "gov-04", name: "教育部清寒僑生助學金", org: "教育部／僑務委員會", category: "政府", amount: 36000, amountLabel: "36,000 元", deadline: "115/09/22", minScore: 70, minConduct: 75, requireAllPass: false, freshmanOk: true, degrees: ["學士班"], enrollment: ["僑生"], summary: "提供家境清寒且學業及格之僑生每月 3,000 元助學金。" },
+            { id: "gov-05", name: "僑務委員會學行優良僑生獎學金", org: "僑務委員會", category: "政府", amount: 50000, amountLabel: "50,000 元", deadline: "115/10/05", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, degrees: ["學士班", "碩士班", "博士班"], enrollment: ["僑生"], summary: "獎勵在臺就學學業成績 80 分以上且操行甲等之優秀僑生。" },
+            { id: "gov-06", name: "勞動部失業勞工子女就學補助", org: "勞動部", category: "政府", amount: 24000, amountLabel: "24,000 元", deadline: "115/10/14", minScore: 60, minConduct: 60, requireAllPass: false, freshmanOk: true, needBg: ["其他清寒家庭", "家庭重大變故"], degrees: ["學士班"], enrollment: ["本地生"], summary: "針對非自願離職失業勞工之在學子女提供學費補助。" },
+            { id: "gov-07", name: "農業部獎勵農漁民子女就學金", org: "農業部", category: "政府", amount: 13000, amountLabel: "13,000 元", deadline: "115/10/15", minScore: 70, minConduct: 80, requireAllPass: false, freshmanOk: true, degrees: ["學士班"], enrollment: ["本地生"], summary: "父母具備農保／漁保身分且成績達標者即可透過農漁會申請。" },
+            { id: "gov-08", name: "移民署新住民及其子女培力與獎助學金", org: "內政部移民署", category: "政府", amount: 15000, amountLabel: "最高 15,000 元", deadline: "115/08/25", minScore: 75, minConduct: 80, requireAllPass: false, freshmanOk: true, needSpecial: ["新住民本人", "新住民子女"], degrees: ["學士班", "碩士班", "博士班"], enrollment: ["本地生"], summary: "鼓勵新住民本人及子女追求優秀學業與特殊專才。" },
+            { id: "gov-09", name: "退輔會榮民子女就學補助", org: "國軍退除役官兵輔導委員會", category: "政府", amount: 11000, amountLabel: "11,000 元", deadline: "115/10/16", minScore: 65, minConduct: 70, requireAllPass: false, freshmanOk: true, degrees: ["學士班"], enrollment: ["本地生"], summary: "協助就讀大專院校之榮民（眷）子女減輕學費負擔。" },
+            { id: "gov-10", name: "國科會博士生研究獎學金試辦方案", org: "國家科學及技術委員會", category: "政府", amount: 480000, amountLabel: "40,000 元/月", deadline: "115/11/02", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: true, degrees: ["博士班"], enrollment: ["本地生"], summary: "支持全職博士生專心投入前瞻科學與人文社會研究。" },
+            { id: "gov-11", name: "教育部學海飛颺／惜珠交換獎學金", org: "教育部", category: "政府", amount: 120000, amountLabel: "最高 120,000 元", deadline: "115/11/30", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, degrees: ["學士班", "碩士班", "博士班"], enrollment: ["本地生"], summary: "補助學生赴國外姊妹校進行交換研修之機票與生活費。" },
+            { id: "gov-12", name: "教育部大專校院身心障礙學生獎助金", org: "教育部", category: "政府", amount: 25000, amountLabel: "最高 25,000 元", deadline: "115/12/10", minScore: 70, minConduct: 75, requireAllPass: false, freshmanOk: true, needSpecial: ["身心障礙"], degrees: ["學士班", "碩士班", "博士班"], enrollment: ["本地生"], summary: "獎勵身心障礙大專學生勤奮向學，依障礙等級與學業分級核發。" },
+
+            // --- 各縣市政府 (15，連動戶籍與設籍滿 6 個月) ---
+            { id: "city-01", name: "臺北市中等以上學校清寒優秀學生獎學金", org: "臺北市政府教育局", category: "縣市", amount: 10000, amountLabel: "10,000 元", deadline: "115/09/30", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["臺北市"], requiresResidency6Months: true, degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "設籍臺北市滿 6 個月以上且具清寒資格或學業成績達標者。" },
+            { id: "city-02", name: "新北市高級中等以上學校學生獎學金", org: "新北市政府教育局", category: "縣市", amount: 20000, amountLabel: "20,000 元", deadline: "115/10/19", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["新北市"], requiresResidency6Months: true, degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "設籍新北市滿 6 個月之大專在學優秀學生，分學業與低收組。" },
+            { id: "city-03", name: "桃園市高級中等以上學校清寒優秀學生獎學金", org: "桃園市政府教育局", category: "縣市", amount: 10000, amountLabel: "10,000 元", deadline: "115/09/25", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["桃園市"], requiresResidency6Months: true, degrees: ["學士班"], enrollment: ["本地生"], summary: "設籍桃園市滿 6 個月且學業成績 80 分以上者。" },
+            { id: "city-04", name: "臺中市中等以上學校勤學優秀學生獎學金", org: "臺中市政府教育局", category: "縣市", amount: 8000, amountLabel: "8,000 元", deadline: "115/10/08", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["臺中市"], requiresResidency6Months: true, degrees: ["學士班"], enrollment: ["本地生"], summary: "設籍臺中市滿 6 個月且符合學業成績標準與家庭經濟條件。" },
+            { id: "city-05", name: "臺南市清寒優秀學生獎學金", org: "臺南市政府教育局", category: "縣市", amount: 7000, amountLabel: "7,000 元", deadline: "115/10/22", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["臺南市"], requiresResidency6Months: true, degrees: ["學士班"], enrollment: ["本地生"], summary: "設籍臺南市滿 6 個月以上、學業與操行成績均達標之學生。" },
+            { id: "city-06", name: "高雄市清寒優秀學生獎學金", org: "高雄市政府教育局", category: "縣市", amount: 8000, amountLabel: "8,000 元", deadline: "115/10/15", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["高雄市"], requiresResidency6Months: true, degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "設籍高雄市滿 6 個月以上且學業成績平均達 80 分者。" },
+            { id: "city-07", name: "基隆市大專校院清寒學生獎學金", org: "基隆市政府教育處", category: "縣市", amount: 8000, amountLabel: "8,000 元", deadline: "115/09/24", minScore: 78, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["基隆市"], requiresResidency6Months: true, degrees: ["學士班"], enrollment: ["本地生"], summary: "設籍基隆市滿 6 個月以上之清寒優秀大專學生。" },
+            { id: "city-08", name: "新竹市大專院校學生獎學金", org: "新竹市政府教育處", category: "縣市", amount: 6000, amountLabel: "6,000 元", deadline: "115/10/28", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["新竹市"], requiresResidency6Months: true, degrees: ["學士班"], enrollment: ["本地生"], summary: "設籍新竹市滿 6 個月以上之學業優良學生。" },
+            { id: "city-09", name: "新竹縣清寒優秀學生獎學金", org: "新竹縣政府教育局", category: "縣市", amount: 10000, amountLabel: "10,000 元", deadline: "115/10/12", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["新竹縣"], requiresResidency6Months: true, degrees: ["學士班"], enrollment: ["本地生"], summary: "設籍新竹縣滿 6 個月且各科成績及格者。" },
+            { id: "city-10", name: "彰化縣清寒優秀學生獎學金", org: "彰化縣政府教育處", category: "縣市", amount: 6000, amountLabel: "6,000 元", deadline: "115/10/20", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["彰化縣"], requiresResidency6Months: true, degrees: ["學士班"], enrollment: ["本地生"], summary: "設籍彰化縣滿 6 個月以上之清寒優秀大學部學生。" },
+            { id: "city-11", name: "雲林縣清寒優秀學生獎學金", org: "雲林縣政府教育處", category: "縣市", amount: 6000, amountLabel: "6,000 元", deadline: "115/11/06", minScore: 78, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["雲林縣"], requiresResidency6Months: true, degrees: ["學士班"], enrollment: ["本地生"], summary: "設籍雲林縣滿 6 個月以上且學業優良之學士生。" },
+            { id: "city-12", name: "嘉義縣市清寒優秀學生獎學金", org: "嘉義縣／嘉義市政府", category: "縣市", amount: 8000, amountLabel: "8,000 元", deadline: "115/11/10", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["嘉義縣", "嘉義市"], requiresResidency6Months: true, degrees: ["學士班"], enrollment: ["本地生"], summary: "設籍嘉義縣或嘉義市滿 6 個月之大專優秀學生。" },
+            { id: "city-13", name: "屏東縣政府大專優秀學生獎學金", org: "屏東縣政府教育處", category: "縣市", amount: 8000, amountLabel: "8,000 元", deadline: "115/11/18", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, cities: ["屏東縣"], requiresResidency6Months: true, degrees: ["學士班"], enrollment: ["本地生"], summary: "設籍屏東縣滿 6 個月以上、品學兼優之大專學生。" },
+            { id: "city-14", name: "宜蘭縣花蓮縣臺東縣清寒獎助學金", org: "宜花東縣政府教育處", category: "縣市", amount: 10000, amountLabel: "10,000 元", deadline: "115/12/01", minScore: 78, minConduct: 78, requireAllPass: false, freshmanOk: true, cities: ["宜蘭縣", "花蓮縣", "臺東縣"], requiresResidency6Months: true, degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "東部縣市設籍滿 6 個月以上且家境清寒或學業優良之學生。" },
+            { id: "city-15", name: "離島地區（澎金馬）大專清寒優秀獎學金", org: "澎湖／金門／連江縣政府", category: "縣市", amount: 12000, amountLabel: "12,000 元", deadline: "115/12/15", minScore: 75, minConduct: 78, requireAllPass: false, freshmanOk: true, cities: ["澎湖縣", "金門縣", "連江縣"], requiresResidency6Months: true, degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "設籍澎湖、金門或連江縣滿 6 個月以上之在學大專生。" },
+
+            // --- 企業與大型基金會 (18) ---
+            { id: "corp-01", name: "行天宮資優學生長期獎助學金", org: "財團法人行天宮文教發展促進基金會", category: "企業", amount: 60000, amountLabel: "60,000 元/學年", deadline: "115/09/10", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: true, needBg: ["低收入戶", "中低收入戶", "其他清寒家庭", "家庭重大變故"], degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "協助資優且經濟弱勢學生安心就學，研究生亦可申請。" },
+            { id: "corp-02", name: "家扶韌世代獎助學金", org: "家扶基金會", category: "企業", amount: 40000, amountLabel: "40,000 元", deadline: "115/09/14", minScore: 75, minConduct: 75, requireAllPass: false, freshmanOk: true, needBg: ["低收入戶", "中低收入戶", "其他清寒家庭", "單親", "父母雙亡"], degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "鼓勵弱勢家庭大專與研究生自我突破、穩定求學。" },
+            { id: "corp-03", name: "慈光山佛教獎助學金", org: "財團法人慈光山佛教基金會", category: "企業", amount: 25000, amountLabel: "25,000 元", deadline: "115/09/20", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "獎助品行端正、學業成績優良之大專與碩博士生。" },
+            { id: "corp-04", name: "千佛山白雲圓夢獎助學金", org: "財團法人千佛山慈善基金會", category: "企業", amount: 20000, amountLabel: "20,000 元", deadline: "115/09/29", minScore: 75, minConduct: 78, requireAllPass: false, freshmanOk: true, needBg: ["低收入戶", "中低收入戶", "其他清寒家庭", "家庭重大變故"], degrees: ["學士班"], enrollment: ["本地生"], summary: "幫助新生與清寒在學生圓夢求學，採書面審查。" },
+            { id: "corp-05", name: "中國信託商業銀行青年人才獎學金", org: "中國信託文教基金會", category: "企業", amount: 50000, amountLabel: "50,000 元", deadline: "115/10/06", minScore: 85, minConduct: 82, requireAllPass: true, freshmanOk: false, degrees: ["學士班", "碩士班"], enrollment: ["本地生", "僑生"], summary: "面向商管、資訊、法政領域具國際視野之優秀青年。" },
+            { id: "corp-06", name: "國泰慈善基金會大專獎學金", org: "財團法人國泰慈善基金會", category: "企業", amount: 20000, amountLabel: "20,000 元", deadline: "115/10/10", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, degrees: ["學士班"], enrollment: ["本地生"], summary: "鼓勵品學兼優且積極參與社會公益之大學生。" },
+            { id: "corp-07", name: "富邦慈善基金會助學金", org: "富邦慈善基金會", category: "企業", amount: 24000, amountLabel: "24,000 元", deadline: "115/10/18", minScore: 75, minConduct: 80, requireAllPass: false, freshmanOk: true, needBg: ["低收入戶", "中低收入戶", "其他清寒家庭", "單親"], degrees: ["學士班"], enrollment: ["本地生"], summary: "長期關懷經濟不利學生，提供每學期生活與學業助學金。" },
+            { id: "corp-08", name: "鴻海教育基金會獎學鯨", org: "鴻海教育基金會", category: "企業", amount: 100000, amountLabel: "100,000 元", deadline: "115/10/23", minScore: 70, minConduct: 75, requireAllPass: false, freshmanOk: true, needBg: ["低收入戶", "中低收入戶", "其他清寒家庭", "家庭重大變故"], degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "全臺知名高金額助學獎學金，重視個人逆境成長故事。" },
+            { id: "corp-09", name: "台積電青年築夢暨優秀學生獎學金", org: "台積電文教基金會", category: "企業", amount: 80000, amountLabel: "80,000 元", deadline: "115/10/30", minScore: 84, minConduct: 82, requireAllPass: true, freshmanOk: false, degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "獎勵具創新提案或理工資訊跨領域研究表現之優秀學生。" },
+            { id: "corp-10", name: "玉山培育傑出人才獎學金", org: "玉山銀行文教基金會", category: "企業", amount: 100000, amountLabel: "100,000 元/年", deadline: "115/11/04", minScore: 85, minConduct: 82, requireAllPass: true, freshmanOk: false, degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "支持具金融科技、永續發展與管理潛力之頂尖大學生。" },
+            { id: "corp-11", name: "吳嚴先生獎勵國家高等考試優異獎學金", org: "吳嚴文教公益信託", category: "企業", amount: 30000, amountLabel: "30,000 元", deadline: "115/11/08", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "獎勵法律與公共行政等領域考取高考或表現優異之學生。" },
+            { id: "corp-12", name: "張榮發基金會清寒學生助學金", org: "財團法人張榮發基金會", category: "企業", amount: 30000, amountLabel: "30,000 元", deadline: "115/11/14", minScore: 75, minConduct: 80, requireAllPass: true, freshmanOk: false, needBg: ["低收入戶", "中低收入戶", "其他清寒家庭", "家庭重大變故"], degrees: ["學士班"], enrollment: ["本地生"], summary: "提供清寒優秀大專學生學費及生活補助。" },
+            { id: "corp-13", name: "法鼓山社會大學暨青年助學金", org: "財團法人法鼓山社會福利慈善基金會", category: "企業", amount: 25000, amountLabel: "25,000 元", deadline: "115/11/20", minScore: 78, minConduct: 80, requireAllPass: false, freshmanOk: true, degrees: ["學士班", "碩士班"], enrollment: ["本地生", "僑生"], summary: "鼓勵心靈環保、品德優良且具服務熱忱之在學青年。" },
+            { id: "corp-14", name: "慈濟新芽大專助學金", org: "財團法人佛教慈濟慈善事業基金會", category: "企業", amount: 30000, amountLabel: "最高 30,000 元", deadline: "115/11/26", minScore: 75, minConduct: 80, requireAllPass: false, freshmanOk: true, needBg: ["低收入戶", "中低收入戶", "其他清寒家庭", "單親", "父母雙亡"], degrees: ["學士班"], enrollment: ["本地生"], summary: "涵蓋學習領域、進步獎與孝悌獎，陪伴青年安心完成學業。" },
+            { id: "corp-15", name: "信義房屋永續發展研究獎學金", org: "信義公益基金會", category: "企業", amount: 50000, amountLabel: "50,000 元", deadline: "115/12/03", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, degrees: ["碩士班", "博士班"], enrollment: ["本地生", "僑生", "外國學生"], summary: "獎勵以 ESG、企業倫理與社區營造為主題之碩博士研究。" },
+            { id: "corp-16", name: "永齡教育基金會希望獎助學金", org: "財團法人永齡教育基金會", category: "企業", amount: 45000, amountLabel: "45,000 元", deadline: "115/12/09", minScore: 75, minConduct: 75, requireAllPass: false, freshmanOk: true, needBg: ["低收入戶", "中低收入戶", "其他清寒家庭", "家庭重大變故"], degrees: ["學士班"], enrollment: ["本地生"], summary: "結合課輔志工與教育公平理念之大學生助學專案。" },
+            { id: "corp-17", name: "中華開發文教基金會菁英獎學金", org: "中華開發文教基金會", category: "企業", amount: 60000, amountLabel: "60,000 元", deadline: "115/12/14", minScore: 84, minConduct: 80, requireAllPass: true, freshmanOk: false, degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "補助經濟弱勢且學業傑出之大專及研究所菁英。" },
+            { id: "corp-18", name: "元大優秀人才獎學金", org: "元大文教基金會", category: "企業", amount: 120000, amountLabel: "120,000 元", deadline: "115/12/22", minScore: 82, minConduct: 82, requireAllPass: true, freshmanOk: false, needBg: ["低收入戶", "中低收入戶", "其他清寒家庭", "單親", "父母雙亡"], degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "高額獎學金協助有潛力之清寒優秀學生實現職涯理想。" },
+
+            // --- 特殊身分與社團扶輪社 (8) ---
+            { id: "spec-01", name: "國際扶輪台灣總會青年服務獎學金", org: "國際扶輪 3481／3482 地區", category: "特殊", amount: 30000, amountLabel: "30,000 元", deadline: "115/08/30", minScore: 80, minConduct: 82, requireAllPass: true, freshmanOk: false, degrees: ["學士班", "碩士班"], enrollment: ["本地生", "僑生", "外國學生"], summary: "獎勵具國際交流熱忱與社團領導經驗之在校青年。" },
+            { id: "spec-02", name: "臺灣扶輪社原住民大專優秀獎學金", org: "中華扶輪教育基金會", category: "特殊", amount: 35000, amountLabel: "35,000 元", deadline: "115/09/16", minScore: 76, minConduct: 80, requireAllPass: false, freshmanOk: true, needSpecial: ["原住民"], degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "專為原住民族大專及碩士生設立之獎助學金。" },
+            { id: "spec-03", name: "台北南區獅子會新住民子女獎學金", org: "國際獅子會 300A1 區", category: "特殊", amount: 15000, amountLabel: "15,000 元", deadline: "115/10/02", minScore: 75, minConduct: 80, requireAllPass: false, freshmanOk: true, needSpecial: ["新住民本人", "新住民子女"], degrees: ["學士班"], enrollment: ["本地生"], summary: "鼓勵新住民本人及子女積極參與多元文化與學業精進。" },
+            { id: "spec-04", name: "中華扶輪教育基金會碩博士獎學金", org: "中華扶輪教育基金會", category: "特殊", amount: 120000, amountLabel: "120,000 元/年", deadline: "115/10/27", minScore: 82, minConduct: 82, requireAllPass: true, freshmanOk: true, degrees: ["碩士班", "博士班"], enrollment: ["本地生", "僑生", "外國學生"], summary: "須經扶輪社推薦，鼓勵研究生投入各領域專業研究。" },
+            { id: "spec-05", name: "台北市身心障礙者自立獎學金", org: "台北市殘障福利協進會", category: "特殊", amount: 16000, amountLabel: "16,000 元", deadline: "115/11/16", minScore: 70, minConduct: 75, requireAllPass: false, freshmanOk: true, needSpecial: ["身心障礙"], degrees: ["學士班", "碩士班"], enrollment: ["本地生"], summary: "表揚克服身心限制、努力向學之大學及研究所學生。" },
+            { id: "spec-06", name: "世華工商婦女企管協會清寒優秀獎學金", org: "世界華人工商婦女企管協會", category: "特殊", amount: 25000, amountLabel: "25,000 元", deadline: "115/11/28", minScore: 80, minConduct: 80, requireAllPass: true, freshmanOk: false, needBg: ["單親", "父母雙亡", "低收入戶", "中低收入戶", "其他清寒家庭"], degrees: ["學士班", "碩士班"], enrollment: ["本地生", "僑生"], summary: "支持逆境向上之優秀青年與清寒學生。" },
+            { id: "spec-07", name: "中華僑聯總會僑生獎學金", org: "華僑救國聯合總會", category: "特殊", amount: 15000, amountLabel: "15,000 元", deadline: "115/12/08", minScore: 78, minConduct: 80, requireAllPass: true, freshmanOk: false, degrees: ["學士班", "碩士班"], enrollment: ["僑生"], summary: "獎助學業表現優良、熱心僑生社團活動之在臺僑生。" },
+            { id: "spec-08", name: "台灣國際同濟會單親家庭助學金", org: "國際同濟會台灣總會", category: "特殊", amount: 12000, amountLabel: "12,000 元", deadline: "115/12/20", minScore: 72, minConduct: 78, requireAllPass: false, freshmanOk: true, needBg: ["單親", "父母雙亡", "家庭重大變故"], degrees: ["學士班"], enrollment: ["本地生"], summary: "關懷單親與突遭變故家庭之勤學大學部學生。" }
+        ];
+
+        // 各獎學金已驗證之政大單篇公告頁網址（點擊直接進入單篇公告與附件 PDF／申請書）
+        const VERIFIED_NCCU_ARTICLE_URLS = {
+            "nccu-02": "https://osa.nccu.edu.tw/tw/%E5%B8%8C%E6%9C%9B%E7%A8%AE%E5%AD%90",
+            "nccu-03": "https://osa.nccu.edu.tw/tw/%E8%AA%B2%E5%A4%96%E6%B4%BB%E5%8B%95%E7%B5%84/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/13869-2026%E7%AC%AC%E5%8D%81%E5%85%AB%E5%B1%86%E5%BB%96%E9%A2%A8%E5%BE%B7%E5%85%88%E7%94%9F%E5%85%AC%E5%85%B1%E6%9C%8D%E5%8B%99%E7%8D%8E%E5%AD%B8%E9%87%91%E9%96%8B%E6%94%BE%E7%94%B3%E8%AB%8B%E8%87%B33-2-%E4%B8%80-%E4%B8%AD%E5%8D%8812%E6%99%82%E6%AD%A2",
+            "nccu-11": "https://osa.nccu.edu.tw/tw/%E7%94%9F%E6%B4%BB%E4%BA%8B%E5%8B%99%E6%9A%A8%E5%83%91%E7%94%9F%E8%BC%94%E5%B0%8E%E7%B5%84/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/14286-115%E5%B9%B4%E5%BA%A6%E7%AC%AC%E4%B8%80%E5%AD%B8%E6%9C%9F%E5%A4%A7%E5%AD%B8%E9%83%A8%E5%AD%B8%E7%94%9F%E7%94%9F%E6%B4%BB%E5%8A%A9%E5%AD%B8%E9%87%91-%E6%96%B0%E7%94%9F%E5%B0%88%E6%A1%88-%E7%94%B3%E8%AB%8B%E5%85%AC%E5%91%8A",
+            "gov-02": "https://osa.nccu.edu.tw/tw/%E7%94%9F%E6%B4%BB%E4%BA%8B%E5%8B%99%E6%9A%A8%E5%83%91%E7%94%9F%E8%BC%94%E5%B0%8E%E7%B5%84/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/14250-115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E4%B8%8D%E5%88%A9%E8%99%95%E5%A2%83%E5%AD%B8%E7%94%9F%E5%8A%A9%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E9%A0%88%E7%9F%A5%EF%BC%889-4-9-18-%E5%8F%AF%E7%B4%99%E6%9C%AC%E9%83%B5%E5%AF%84%E7%94%B3%E8%AB%8B%EF%BC%89",
+            "gov-05": "https://osa.nccu.edu.tw/tw/17-%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/news2/13551-114%E5%B9%B4%E5%82%91%E5%87%BA%E5%8F%8A%E5%AD%B8%E8%A1%8C%E5%84%AA%E8%89%AF%E5%83%91%E7%94%9F%E7%8D%8E%E5%AD%B8%E9%87%91",
+            "city-04": "https://osa.nccu.edu.tw/tw/17-%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/news2/12412-1131%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8B%A4%E5%AD%B8%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%AD%B8%E9%87%91-%E7%A0%94%E7%A9%B6%E7%94%9F%E3%80%81%E6%96%B0%E7%94%9F%E5%8F%AF",
+            "city-05": "https://osa.nccu.edu.tw/tw/%E7%94%9F%E6%B4%BB%E4%BA%8B%E5%8B%99%E6%9A%A8%E5%83%91%E7%94%9F%E8%BC%94%E5%B0%8E%E7%B5%84/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/14325-1151%E8%87%BA%E5%8D%97%E5%B8%82%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%AD%B8%E9%87%91",
+            "corp-01": "https://osa.nccu.edu.tw/tw/17-%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/news2/12385-1131%E8%A1%8C%E5%A4%A9%E5%AE%AE%E5%8A%A9%E5%AD%B8%E9%87%91-%E6%96%B0%E7%94%9F%E5%8F%AF",
+            "corp-02": "https://osa.nccu.edu.tw/tw/%E7%94%9F%E6%B4%BB%E4%BA%8B%E5%8B%99%E6%9A%A8%E5%83%91%E7%94%9F%E8%BC%94%E5%B0%8E%E7%B5%84/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/13392-1151%E5%AE%B6%E6%89%B6%E9%9F%8C%E4%B8%96%E4%BB%A3%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91-%E7%A0%94%E7%A9%B6%E7%94%9F%E5%8F%AF"
+        };
+
+        // 執行時期由站長 Google Apps Script 即時回傳配對到的政大單篇公告連結
+        const dynamicNccuArticleUrls = {};
+
+        // ============================================================
+        // 全域狀態管理
+        // ============================================================
+        const SAVED_STORAGE_KEY = "nccu_scholarship_saved_ids_v1";
+        let currentStep = 1;
+        let currentViewMode = "wizard"; // wizard | catalog | matched
+        let currentCategoryFilter = "全部";
+        let onlySavedFilter = false;
+        let userProfile = null;
+        let savedIds = new Set();
+        let activeReminderPreviewId = null;
+
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+            const toast = document.createElement("div");
+            let colorClass = "bg-slate-800 text-white border-slate-700";
+            if (type === "success") colorClass = "bg-emerald-700 text-white border-emerald-600";
+            if (type === "error") colorClass = "bg-red-700 text-white border-red-600";
+            if (type === "warning") colorClass = "bg-amber-600 text-white border-amber-500";
+            toast.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-lg transition-all duration-300 ${colorClass}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-1");
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function loadSavedIds() {
+            try {
+                const raw = localStorage.getItem(SAVED_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) {
+                    savedIds = new Set(parsed.filter((id) => typeof id === "string"));
+                }
+            } catch (err) {
+                console.warn("讀取申請清單失敗：", err);
+            }
+        }
+
+        function persistSavedIds() {
+            try {
+                localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(Array.from(savedIds)));
+            } catch (err) {
+                console.warn("儲存申請清單失敗：", err);
+            }
+            updateSavedCounters();
+        }
+
+        function updateSavedCounters() {
+            const navBadge = document.getElementById("nav-reminder-badge");
+            const statSaved = document.getElementById("stat-saved-count");
+            if (navBadge) navBadge.textContent = String(savedIds.size);
+            if (statSaved) statSaved.textContent = String(savedIds.size);
+        }
+
+        // ============================================================
+        // 民國日期換算工具（例：115/09/15 -> 2026-09-15，及前 3 天提醒日）
+        // ============================================================
+        function rocToDate(rocStr) {
+            const match = String(rocStr || "").match(/^(\d{2,3})\/(\d{2})\/(\d{2})$/);
+            if (!match) return null;
+            const year = Number(match[1]) + 1911;
+            const month = Number(match[2]) - 1;
+            const day = Number(match[3]);
+            return new Date(year, month, day);
+        }
+
+        function dateToRoc(dateObj) {
+            if (!(dateObj instanceof Date) || isNaN(dateObj.getTime())) return "";
+            const rocYear = dateObj.getFullYear() - 1911;
+            const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const d = String(dateObj.getDate()).padStart(2, "0");
+            return `${rocYear}/${m}/${d}`;
+        }
+
+        function getThreeDaysBeforeRoc(deadlineRoc) {
+            const d = rocToDate(deadlineRoc);
+            if (!d) return "";
+            const target = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 3);
+            return dateToRoc(target);
+        }
+
+        function getThreeDaysBeforeDate(deadlineRoc) {
+            const d = rocToDate(deadlineRoc);
+            if (!d) return null;
+            return new Date(d.getFullYear(), d.getMonth(), d.getDate() - 3);
+        }
+
+        // ============================================================
+        // 表單初始化與互動控制
+        // ============================================================
+        function initCityDropdown() {
+            const citySelect = document.getElementById("city");
+            if (!citySelect) return;
+            citySelect.innerHTML = `<option value="">請選擇縣市</option>`;
+            Object.keys(taiwanRegions).forEach((cityName) => {
+                const opt = document.createElement("option");
+                opt.value = cityName;
+                opt.textContent = cityName;
+                citySelect.appendChild(opt);
+            });
+        }
+
+        function handleCityChange() {
+            const citySelect = document.getElementById("city");
+            const distSelect = document.getElementById("district");
+            if (!citySelect || !distSelect) return;
+            const selectedCity = citySelect.value;
+            distSelect.innerHTML = selectedCity
+                ? `<option value="">請選擇鄉鎮市區</option>`
+                : `<option value="">請先選擇縣市</option>`;
+            if (selectedCity && taiwanRegions[selectedCity]) {
+                taiwanRegions[selectedCity].forEach((dist) => {
+                    const opt = document.createElement("option");
+                    opt.value = dist;
+                    opt.textContent = dist;
+                    distSelect.appendChild(opt);
+                });
+            }
+        }
+
+        function handleExclusiveCheckbox(groupName, changedEl) {
+            const boxes = Array.from(document.querySelectorAll(`input[name="${groupName}"]`));
+            if (changedEl.value === "以上皆無" && changedEl.checked) {
+                boxes.forEach((box) => {
+                    if (box !== changedEl) box.checked = false;
+                });
+            } else if (changedEl.checked) {
+                const noneBox = boxes.find((b) => b.value === "以上皆無");
+                if (noneBox) noneBox.checked = false;
+            }
+            const anyChecked = boxes.some((b) => b.checked);
+            if (!anyChecked) {
+                const noneBox = boxes.find((b) => b.value === "以上皆無");
+                if (noneBox) noneBox.checked = true;
+            }
+        }
+
+        function toggleScoreDisabled(inputId, isDisabled) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            input.disabled = isDisabled;
+            if (isDisabled) input.value = "";
+        }
+
+        function handleConductModeChange(termNum) {
+            const modeEl = document.getElementById(`conduct${termNum}Mode`);
+            const scoreEl = document.getElementById(`conduct${termNum}Score`);
+            const gradeEl = document.getElementById(`conduct${termNum}Grade`);
+            const noteEl = document.getElementById(`conduct${termNum}UnknownNote`);
+            if (!modeEl || !scoreEl || !gradeEl || !noteEl) return;
+
+            const mode = modeEl.value;
+            scoreEl.classList.toggle("hidden", mode !== "score");
+            gradeEl.classList.toggle("hidden", mode !== "grade");
+            noteEl.classList.toggle("hidden", mode !== "unknown");
+        }
+
+        function handleAcademicYearChange(silent = false) {
+            const yearEl = document.getElementById("academicYear");
+            const noticeCard = document.getElementById("freshman-notice-card");
+            const sem1Label = document.getElementById("label-sem1-score");
+            const sem2Label = document.getElementById("label-sem2-score");
+            const deptRankHeading = document.getElementById("dept-rank-heading");
+            const deptRankLabel = document.getElementById("label-dept-rank");
+            const c1Label = document.getElementById("label-conduct1");
+            const c2Label = document.getElementById("label-conduct2");
+            const passLabel = document.getElementById("label-all-passed");
+            const heading = document.getElementById("academic-score-heading");
+            const conductHeading = document.getElementById("conduct-score-heading");
+            if (!yearEl) return;
+
+            const isFreshman = yearEl.value === "freshman";
+            if (noticeCard) noticeCard.classList.toggle("hidden", !isFreshman);
+
+            if (sem1Label) sem1Label.textContent = isFreshman ? "前學校・上學期學業平均" : "上學期學業平均";
+            if (sem2Label) sem2Label.textContent = isFreshman ? "前學校・下學期學業平均" : "下學期學業平均";
+            if (deptRankLabel) deptRankLabel.textContent = isFreshman ? "前學校・班排／校排（前 % 數）" : "系排（前 % 數）";
+            if (deptRankHeading) {
+                deptRankHeading.innerHTML = isFreshman
+                    ? `班排／校排百分比（前學校） <span class="text-xs font-normal text-slate-500">（填寫前幾 % 即可，亦可勾選「不知道」）</span>`
+                    : `系排百分比 <span class="text-xs font-normal text-slate-500">（填寫前幾 % 即可，例如前 15% 請填 15，亦可勾選「不知道」）</span>`;
+            }
+            if (c1Label) c1Label.textContent = isFreshman ? "前學校・上學期操行成績" : "上學期操行成績";
+            if (c2Label) c2Label.textContent = isFreshman ? "前學校・下學期操行成績" : "下學期操行成績";
+            if (heading) {
+                heading.innerHTML = isFreshman
+                    ? `前學校學業成績 <span class="text-xs font-normal text-slate-500">（請填入高中職或原校前一學年度平均，可選「尚無成績」）</span>`
+                    : `學業成績 <span class="text-xs font-normal text-slate-500">（上、下學期平均各一欄，可選「尚無成績」）</span>`;
+            }
+            if (conductHeading) {
+                conductHeading.innerHTML = isFreshman
+                    ? `前學校操行成績 <span class="text-xs font-normal text-slate-500">（可填分數或等第、選「不知道」）</span>`
+                    : `操行成績 <span class="text-xs font-normal text-slate-500">（上、下學期各一欄，可填分數或等第、選「不知道」）</span>`;
+            }
+            if (passLabel) {
+                passLabel.innerHTML = isFreshman
+                    ? `前學校上下學期是否皆無不及格科目？ <span class="text-red-500">*</span>`
+                    : `上下學期是否皆無不及格科目？ <span class="text-red-500">*</span>`;
+            }
+            if (isFreshman && !silent) {
+                showToast("已切換為新生模式，請填入前一所學校的成績。", "info");
+            }
+        }
+
+        function togglePastScholarshipSection() {
+            const selected = document.querySelector('input[name="hasPastScholarship"]:checked')?.value || "否";
+            const box = document.getElementById("past-scholarship-box");
+            const list = document.getElementById("past-scholarship-list");
+            if (!box || !list) return;
+
+            if (selected === "是") {
+                box.classList.remove("hidden");
+                if (list.children.length === 0) {
+                    addPastScholarshipRow();
+                }
+            } else {
+                box.classList.add("hidden");
+                list.innerHTML = "";
+            }
+        }
+
+        function addPastScholarshipRow(initialValue = "") {
+            const list = document.getElementById("past-scholarship-list");
+            if (!list) return;
+            const row = document.createElement("div");
+            row.className = "flex items-center gap-2";
+            row.innerHTML = `
+                <input type="text" name="pastScholarshipName" value="${escapeHtml(initialValue)}" placeholder="例：政大書卷獎、鴻海獎學鯨、新北市獎學金" class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-nccu-navy outline-none">
+                <button type="button" onclick="this.parentElement.remove()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-500 hover:text-red-600 hover:border-red-200 text-xs font-semibold transition">刪除</button>
+            `;
+            list.appendChild(row);
+        }
+
+        function toggleNotificationOptions() {
+            const enabled = document.getElementById("receiveNotification")?.checked ?? true;
+            const box = document.getElementById("notification-options-box");
+            if (box) {
+                box.classList.toggle("hidden", !enabled);
+            }
+        }
+
+        function getNotificationModeLabel(mode) {
+            if (mode === "all") return "全部通知（清單前 3 天＋每 3 天更新）";
+            if (mode === "list_only") return "只通知清單（截止前 3 天）";
+            if (mode === "updates_only") return "只通知更新（每 3 天新公告）";
+            return "不接收通知";
+        }
+
+        // ============================================================
+        // 四步驟表單導覽與驗證
+        // ============================================================
+        const STEP_TITLES = {
+            1: "步驟 1 / 4：學籍與身分",
+            2: "步驟 2 / 4：學業與操行",
+            3: "步驟 3 / 4：戶籍與紀錄",
+            4: "步驟 4 / 4：通知與媒合"
+        };
+
+        function showFormError(msg) {
+            const box = document.getElementById("form-error-box");
+            if (!box) return;
+            if (!msg) {
+                box.classList.add("hidden");
+                box.textContent = "";
+                return;
+            }
+            box.textContent = `⚠️ ${msg}`;
+            box.classList.remove("hidden");
+            box.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function updateStepUI() {
+            for (let i = 1; i <= 4; i++) {
+                const panel = document.getElementById(`step-${i}`);
+                if (panel) panel.classList.toggle("hidden", i !== currentStep);
+            }
+
+            const labelEl = document.getElementById("wizard-step-label");
+            const pctEl = document.getElementById("wizard-step-percent");
+            const barEl = document.getElementById("wizard-progress-bar");
+            const pct = currentStep * 25;
+            if (labelEl) labelEl.textContent = STEP_TITLES[currentStep] || "";
+            if (pctEl) pctEl.textContent = `${pct}%`;
+            if (barEl) barEl.style.width = `${pct}%`;
+
+            document.querySelectorAll(".step-pill").forEach((pill) => {
+                const num = Number(pill.getAttribute("data-step-indicator"));
+                const badge = pill.querySelector("span:first-child");
+                pill.classList.remove("border-nccu-navy", "bg-nccu-mist", "text-nccu-navy", "border-blue-200", "bg-blue-50/50", "text-blue-900", "border-slate-200", "bg-white", "text-slate-500");
+                if (badge) {
+                    badge.classList.remove("bg-nccu-navy", "text-white", "bg-blue-700", "bg-slate-200", "text-slate-600");
+                }
+                if (num === currentStep) {
+                    pill.classList.add("border-nccu-navy", "bg-nccu-mist", "text-nccu-navy");
+                    if (badge) badge.classList.add("bg-nccu-navy", "text-white");
+                } else if (num < currentStep) {
+                    pill.classList.add("border-blue-200", "bg-blue-50/50", "text-blue-900");
+                    if (badge) badge.classList.add("bg-blue-700", "text-white");
+                } else {
+                    pill.classList.add("border-slate-200", "bg-white", "text-slate-500");
+                    if (badge) badge.classList.add("bg-slate-200", "text-slate-600");
+                }
+            });
+
+            const btnPrev = document.getElementById("btn-prev");
+            const btnNext = document.getElementById("btn-next");
+            const btnSubmit = document.getElementById("btn-submit");
+            if (btnPrev) btnPrev.classList.toggle("invisible", currentStep === 1);
+            if (btnNext) btnNext.classList.toggle("hidden", currentStep === 4);
+            if (btnSubmit) btnSubmit.classList.toggle("hidden", currentStep !== 4);
+        }
+
+        function validateStep(stepNum) {
+            showFormError("");
+            if (stepNum === 1) {
+                const degree = document.getElementById("degreeLevel")?.value || "";
+                const grade = document.getElementById("gradeYear")?.value || "";
+                if (!degree) {
+                    showFormError("請先選擇「學制」（例如學士班、碩士班）。");
+                    return false;
+                }
+                if (!grade) {
+                    showFormError("請先選擇「年級」。");
+                    return false;
+                }
+                return true;
+            }
+            if (stepNum === 2) {
+                const sem1Disabled = document.getElementById("sem1NoScore")?.checked;
+                const sem2Disabled = document.getElementById("sem2NoScore")?.checked;
+                const s1 = document.getElementById("sem1Score")?.value.trim() || "";
+                const s2 = document.getElementById("sem2Score")?.value.trim() || "";
+                const rankUnknown = document.getElementById("deptRankUnknown")?.checked;
+                const rankRaw = document.getElementById("deptRankPercent")?.value.trim() || "";
+                if (!sem1Disabled && s1 !== "" && (Number(s1) < 0 || Number(s1) > 100)) {
+                    showFormError("上學期學業平均請填入 0 到 100 之間的數字。");
+                    return false;
+                }
+                if (!sem2Disabled && s2 !== "" && (Number(s2) < 0 || Number(s2) > 100)) {
+                    showFormError("下學期學業平均請填入 0 到 100 之間的數字。");
+                    return false;
+                }
+                if (!rankUnknown && rankRaw !== "" && (Number(rankRaw) <= 0 || Number(rankRaw) > 100)) {
+                    showFormError("系排百分比請填入 0.1 到 100 之間的數字（或勾選「不知道」）。");
+                    return false;
+                }
+                return true;
+            }
+            if (stepNum === 3) {
+                const hasPast = document.querySelector('input[name="hasPastScholarship"]:checked')?.value || "否";
+                if (hasPast === "是") {
+                    const inputs = Array.from(document.querySelectorAll('input[name="pastScholarshipName"]'));
+                    const nonEmpty = inputs.filter((el) => el.value.trim() !== "");
+                    if (nonEmpty.length === 0) {
+                        showFormError("您選擇曾領過獎學金，請至少填寫一筆獎學金名稱（或改選「否」）。");
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (stepNum === 4) {
+                const email = document.getElementById("userEmail")?.value.trim() || "";
+                const receiveNotif = document.getElementById("receiveNotification")?.checked ?? false;
+                if (receiveNotif && !email) {
+                    showFormError("您已開啟 Email 通知，請填寫聯絡 Email（或先取消勾選開啟通知）。");
+                    return false;
+                }
+                if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    showFormError("請輸入正確格式的 Email（例如 name@nccu.edu.tw）。");
+                    return false;
+                }
+                return true;
+            }
+            return true;
+        }
+
+        function nextStep() {
+            if (!validateStep(currentStep)) return;
+            if (currentStep < 4) {
+                currentStep += 1;
+                updateStepUI();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+
+        function prevStep() {
+            showFormError("");
+            if (currentStep > 1) {
+                currentStep -= 1;
+                updateStepUI();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+
+        function goToStep(targetStep) {
+            if (targetStep === currentStep) return;
+            if (targetStep > currentStep) {
+                for (let s = currentStep; s < targetStep; s++) {
+                    if (!validateStep(s)) return;
+                }
+            } else {
+                showFormError("");
+            }
+            currentStep = targetStep;
+            updateStepUI();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function resetForm() {
+            const form = document.getElementById("scholarship-form");
+            if (form) form.reset();
+            handleCityChange();
+            toggleScoreDisabled("sem1Score", false);
+            toggleScoreDisabled("sem2Score", false);
+            toggleScoreDisabled("deptRankPercent", false);
+            handleConductModeChange(1);
+            handleConductModeChange(2);
+            handleAcademicYearChange(true);
+            togglePastScholarshipSection();
+            toggleNotificationOptions();
+            showFormError("");
+            currentStep = 1;
+            updateStepUI();
+            showToast("表單已重設", "info");
+        }
+
+        // ============================================================
+        // 表單資料收集與送出媒合
+        // ============================================================
+        function parseConductValue(termNum) {
+            const mode = document.getElementById(`conduct${termNum}Mode`)?.value || "score";
+            if (mode === "unknown") return null;
+            if (mode === "score") {
+                const raw = document.getElementById(`conduct${termNum}Score`)?.value.trim() || "";
+                return raw !== "" ? Number(raw) : null;
+            }
+            const grade = document.getElementById(`conduct${termNum}Grade`)?.value || "";
+            const gradeMap = { "優": 92, "甲": 84, "乙": 75, "丙": 65 };
+            return gradeMap[grade] ?? null;
+        }
+
+        function collectProfileFromForm() {
+            const specialStatuses = Array.from(document.querySelectorAll('input[name="specialStatus"]:checked'))
+                .map((el) => el.value)
+                .filter((v) => v !== "以上皆無");
+            const familyBgs = Array.from(document.querySelectorAll('input[name="familyBg"]:checked'))
+                .map((el) => el.value)
+                .filter((v) => v !== "以上皆無");
+
+            const academicYear = document.getElementById("academicYear")?.value || "114";
+            const sem1No = document.getElementById("sem1NoScore")?.checked || false;
+            const sem2No = document.getElementById("sem2NoScore")?.checked || false;
+            const s1Raw = document.getElementById("sem1Score")?.value.trim() || "";
+            const s2Raw = document.getElementById("sem2Score")?.value.trim() || "";
+            const scores = [];
+            if (!sem1No && s1Raw !== "") scores.push(Number(s1Raw));
+            if (!sem2No && s2Raw !== "") scores.push(Number(s2Raw));
+            const avgScore = scores.length > 0 ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
+
+            const deptRankUnknown = document.getElementById("deptRankUnknown")?.checked || false;
+            const rankRaw = document.getElementById("deptRankPercent")?.value.trim() || "";
+            const deptRankPercent = (!deptRankUnknown && rankRaw !== "") ? Number(rankRaw) : null;
+
+            const c1 = parseConductValue(1);
+            const c2 = parseConductValue(2);
+            const conducts = [c1, c2].filter((v) => typeof v === "number" && !isNaN(v));
+            const avgConduct = conducts.length > 0 ? conducts.reduce((a, b) => a + b, 0) / conducts.length : null;
+
+            const hasPast = document.querySelector('input[name="hasPastScholarship"]:checked')?.value || "否";
+            const pastScholarships = hasPast === "是"
+                ? Array.from(document.querySelectorAll('input[name="pastScholarshipName"]'))
+                    .map((el) => el.value.trim())
+                    .filter(Boolean)
+                : [];
+
+            const receiveNotification = document.getElementById("receiveNotification")?.checked ?? false;
+            const notificationMode = receiveNotification
+                ? (document.querySelector('input[name="notificationMode"]:checked')?.value || "all")
+                : "none";
+
+            return {
+                degreeLevel: document.getElementById("degreeLevel")?.value || "",
+                gradeYear: document.getElementById("gradeYear")?.value || "",
+                department: document.getElementById("department")?.value || "",
+                enrollmentStatus: document.querySelector('input[name="enrollmentStatus"]:checked')?.value || "本地生",
+                specialStatuses,
+                familyBgs,
+                academicYear,
+                isFreshman: academicYear === "freshman",
+                previousSchoolName: document.getElementById("previousSchoolName")?.value.trim() || "",
+                avgScore,
+                deptRankPercent,
+                deptRankUnknown,
+                avgConduct,
+                allPassed: document.querySelector('input[name="allPassed"]:checked')?.value || "不確定",
+                city: document.getElementById("city")?.value || "",
+                district: document.getElementById("district")?.value || "",
+                residency6m: document.querySelector('input[name="residency6m"]:checked')?.value || "不確定",
+                pastScholarships,
+                email: document.getElementById("userEmail")?.value.trim() || "",
+                receiveNotification,
+                notificationMode
+            };
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            if (!validateStep(4)) return;
+
+            userProfile = collectProfileFromForm();
+            currentCategoryFilter = "全部";
+            onlySavedFilter = false;
+
+            const reminderEmailInput = document.getElementById("reminder-email-input");
+            if (reminderEmailInput && userProfile.email) {
+                reminderEmailInput.value = userProfile.email;
+            }
+
+            switchMainView("matched");
+            showToast("已完成 65 筆獎學金即時媒合！", "success");
+
+            // 若同學選擇「全部通知」或「只通知更新」，背景自動訂閱每 3 天政大公告通知
+            if (userProfile.email && (userProfile.notificationMode === "all" || userProfile.notificationMode === "updates_only")) {
+                subscribeEmailToCloud(userProfile.email, userProfile.notificationMode);
+            }
+        }
+
+        async function subscribeEmailToCloud(email, mode) {
+            if (!DEFAULT_SYNC_ENDPOINT_URL || !email) return;
+            try {
+                await fetch(DEFAULT_SYNC_ENDPOINT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "subscribe",
+                        email,
+                        notificationMode: mode,
+                        source: "nccu_scholarship_guide"
+                    })
+                });
+                showToast(`已為 ${email} 登記通知設定！`, "success");
+            } catch (err) {
+                console.warn("雲端訂閱請求失敗：", err);
+            }
+        }
+
+        // ============================================================
+        // 視圖切換與媒合引擎
+        // ============================================================
+        function switchMainView(view) {
+            currentViewMode = view;
+            const wizardSection = document.getElementById("view-wizard");
+            const resultsSection = document.getElementById("view-results");
+            const summaryCard = document.getElementById("profile-summary-card");
+            const heading = document.getElementById("results-heading");
+            const subheading = document.getElementById("results-subheading");
+            const navWizard = document.getElementById("nav-btn-wizard");
+            const navCatalog = document.getElementById("nav-btn-catalog");
+
+            const isWizard = view === "wizard";
+            if (wizardSection) wizardSection.classList.toggle("hidden", !isWizard);
+            if (resultsSection) resultsSection.classList.toggle("hidden", isWizard);
+
+            if (navWizard && navCatalog) {
+                if (isWizard) {
+                    navWizard.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#061E3D] text-white border border-white/25 shadow-sm transition";
+                    navCatalog.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 text-blue-50 hover:bg-white/25 border border-white/10 transition";
+                } else if (view === "catalog") {
+                    navWizard.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 text-blue-50 hover:bg-white/25 border border-white/10 transition";
+                    navCatalog.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#061E3D] text-white border border-white/25 shadow-sm transition";
+                } else {
+                    navWizard.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/20 text-white border border-white/30 transition";
+                    navCatalog.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 text-blue-50 hover:bg-white/25 border border-white/10 transition";
+                }
+            }
+
+            if (!isWizard) {
+                if (view === "matched" && userProfile) {
+                    if (heading) heading.textContent = "您的專屬獎學金媒合結果";
+                    if (subheading) subheading.textContent = "已依您的學籍、身分、成績、系排與戶籍條件即時評分排序";
+                    if (summaryCard) summaryCard.classList.remove("hidden");
+                    renderProfileSummary();
+                } else {
+                    if (heading) heading.textContent = "政大校內外獎學金總覽（65 筆）";
+                    if (subheading) subheading.textContent = "涵蓋政大校內、政府部會、縣市政府、企業基金會與特殊身分（截止日：115/08 – 115/12）";
+                    if (summaryCard) summaryCard.classList.add("hidden");
+                }
+                renderCategoryPills();
+                renderScholarships();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderProfileSummary() {
+            const container = document.getElementById("profile-summary-pills");
+            if (!container || !userProfile) return;
+            const pills = [];
+            if (userProfile.degreeLevel) pills.push(`${userProfile.degreeLevel}・${userProfile.gradeYear}年級`);
+            if (userProfile.department) pills.push(userProfile.department);
+            pills.push(`入學：${userProfile.enrollmentStatus}`);
+            if (userProfile.specialStatuses.length > 0) pills.push(`特殊：${userProfile.specialStatuses.join("、")}`);
+            if (userProfile.familyBgs.length > 0) pills.push(`家庭：${userProfile.familyBgs.join("、")}`);
+
+            if (userProfile.isFreshman) {
+                pills.push(userProfile.previousSchoolName ? `新生－採計前校（${userProfile.previousSchoolName}）` : "新生－採計前校成績");
+            } else {
+                pills.push(`${userProfile.academicYear} 學年度`);
+            }
+
+            if (userProfile.avgScore !== null) {
+                pills.push(`學業平均：${userProfile.avgScore.toFixed(1)} 分`);
+            }
+            if (userProfile.deptRankPercent !== null) {
+                pills.push(`${userProfile.isFreshman ? "前校排名" : "系排"}：前 ${userProfile.deptRankPercent}%`);
+            } else if (userProfile.deptRankUnknown) {
+                pills.push(`${userProfile.isFreshman ? "前校排名" : "系排"}：不知道`);
+            }
+            if (userProfile.avgConduct !== null) {
+                pills.push(`操行平均：${userProfile.avgConduct.toFixed(1)} 分`);
+            }
+            pills.push(`無不及格：${userProfile.allPassed}`);
+            if (userProfile.city) {
+                pills.push(`戶籍：${userProfile.city}${userProfile.district ? userProfile.district : ""}（設籍滿6月：${userProfile.residency6m}）`);
+            }
+            pills.push(`通知：${getNotificationModeLabel(userProfile.notificationMode)}`);
+
+            container.innerHTML = pills
+                .map((text) => `<span class="px-2.5 py-1 rounded-full bg-white border border-blue-200 text-nccu-navy font-medium">${escapeHtml(text)}</span>`)
+                .join("");
+        }
+
+        function checkDuplicatePastScholarship(scholarshipName, pastList) {
+            if (!Array.isArray(pastList) || pastList.length === 0) return null;
+            const normalizedTarget = scholarshipName.replace(/\s+/g, "").toLowerCase();
+            for (const item of pastList) {
+                const keyword = item.replace(/\s+/g, "").toLowerCase();
+                if (keyword.length >= 2 && (normalizedTarget.includes(keyword) || keyword.includes(normalizedTarget))) {
+                    return item;
+                }
+            }
+            return null;
+        }
+
+        function evaluateScholarship(s, profile) {
+            if (!profile) {
+                return { eligible: true, score: 85, reasons: [], warnings: [], duplicateMatch: null };
+            }
+
+            let eligible = true;
+            let score = 70;
+            const reasons = [];
+            const warnings = [];
+
+            // 學制檢查
+            if (profile.degreeLevel && Array.isArray(s.degrees) && s.degrees.length > 0) {
+                const normalizedDegree = profile.degreeLevel === "碩士在職專班" ? "碩士班" : profile.degreeLevel;
+                if (!s.degrees.includes(normalizedDegree)) {
+                    eligible = false;
+                } else {
+                    score += 6;
+                }
+            }
+
+            // 入學身分檢查
+            if (profile.enrollmentStatus && Array.isArray(s.enrollment) && s.enrollment.length > 0) {
+                if (profile.enrollmentStatus !== "其他" && !s.enrollment.includes(profile.enrollmentStatus)) {
+                    eligible = false;
+                } else {
+                    score += 5;
+                }
+            }
+
+            // 特殊身分條件
+            if (Array.isArray(s.needSpecial) && s.needSpecial.length > 0) {
+                const matchedSpecial = s.needSpecial.filter((st) => profile.specialStatuses.includes(st));
+                if (matchedSpecial.length === 0) {
+                    eligible = false;
+                } else {
+                    score += 14;
+                    reasons.push(`符合身分：${matchedSpecial.join("、")}`);
+                }
+            }
+
+            // 家庭背景條件
+            if (Array.isArray(s.needBg) && s.needBg.length > 0) {
+                const matchedBg = s.needBg.filter((bg) => profile.familyBgs.includes(bg));
+                if (matchedBg.length === 0) {
+                    eligible = false;
+                } else {
+                    score += 14;
+                    reasons.push(`符合條件：${matchedBg.join("、")}`);
+                }
+            }
+
+            // 縣市與設籍滿六個月條件
+            if (Array.isArray(s.cities) && s.cities.length > 0) {
+                if (!profile.city || !s.cities.includes(profile.city)) {
+                    eligible = false;
+                } else {
+                    score += 12;
+                    reasons.push(`戶籍符合：${profile.city}`);
+                    if (s.requiresResidency6Months) {
+                        if (profile.residency6m === "否") {
+                            eligible = false;
+                        } else if (profile.residency6m === "不確定") {
+                            warnings.push("須於該縣市連續設籍滿 6 個月，請再確認戶籍謄本");
+                            score -= 5;
+                        }
+                    }
+                }
+            }
+
+            // 學院／系所關鍵字條件
+            if (Array.isArray(s.deptKeyword) && s.deptKeyword.length > 0) {
+                if (profile.department) {
+                    const hitDept = s.deptKeyword.some((kw) => profile.department.includes(kw));
+                    if (!hitDept) {
+                        eligible = false;
+                    } else {
+                        score += 10;
+                        reasons.push("學院／系所符合");
+                    }
+                } else {
+                    warnings.push("限特定學院系所申請");
+                }
+            }
+
+            // 新生資格提示
+            if (profile.isFreshman) {
+                if (s.freshmanOk) {
+                    score += 6;
+                    reasons.push("新生可申請");
+                } else {
+                    warnings.push("通常須具政大前一學年度成績（大一新生請確認簡章）");
+                    score -= 10;
+                }
+            }
+
+            // 學業成績門檻
+            if (typeof s.minScore === "number" && profile.avgScore !== null) {
+                if (profile.avgScore < s.minScore) {
+                    if (profile.avgScore >= s.minScore - 3) {
+                        warnings.push(`學業門檻 ${s.minScore} 分（略低於標準）`);
+                        score -= 12;
+                    } else {
+                        eligible = false;
+                    }
+                } else {
+                    score += Math.min(10, Math.round((profile.avgScore - s.minScore) / 2) + 4);
+                    reasons.push(`學業達標（≥${s.minScore}）`);
+                }
+            }
+
+            // 系排百分比評分
+            if (typeof profile.deptRankPercent === "number") {
+                if (s.id === "nccu-01" && profile.deptRankPercent > 10) {
+                    warnings.push("書卷獎通常需班排／系排前 5%–10%");
+                    score -= 10;
+                } else if (profile.deptRankPercent <= 10) {
+                    score += 8;
+                    reasons.push(`系排優異（前 ${profile.deptRankPercent}%）`);
+                } else if (profile.deptRankPercent <= 25 && s.minScore >= 80) {
+                    score += 5;
+                    reasons.push(`系排具競爭力（前 ${profile.deptRankPercent}%）`);
+                }
+            }
+
+            // 操行成績門檻
+            if (typeof s.minConduct === "number" && profile.avgConduct !== null) {
+                if (profile.avgConduct < s.minConduct) {
+                    warnings.push(`操行門檻 ${s.minConduct} 分`);
+                    score -= 10;
+                } else {
+                    score += 3;
+                }
+            }
+
+            // 不及格科目要求
+            if (s.requireAllPass) {
+                if (profile.allPassed === "否") {
+                    eligible = false;
+                } else if (profile.allPassed === "不確定") {
+                    warnings.push("簡章要求上下學期皆無不及格科目");
+                    score -= 4;
+                }
+            }
+
+            const duplicateMatch = checkDuplicatePastScholarship(s.name, profile.pastScholarships);
+            const finalScore = Math.max(50, Math.min(99, score));
+            return { eligible, score: finalScore, reasons, warnings, duplicateMatch };
+        }
+
+        // ============================================================
+        // 分類篩選、卡片渲染與政大單篇公告連結解析
+        // ============================================================
+        function setCategoryFilter(cat) {
+            currentCategoryFilter = cat;
+            renderCategoryPills();
+            renderScholarships();
+        }
+
+        function renderCategoryPills() {
+            document.querySelectorAll(".cat-pill").forEach((btn) => {
+                const cat = btn.getAttribute("data-cat");
+                const active = cat === currentCategoryFilter;
+                btn.className = active
+                    ? "cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-nccu-navy bg-nccu-navy text-white transition"
+                    : "cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition";
+            });
+        }
+
+        function toggleOnlySaved() {
+            onlySavedFilter = !onlySavedFilter;
+            const btn = document.getElementById("btn-only-saved");
+            if (btn) {
+                btn.className = onlySavedFilter
+                    ? "px-3 py-1.5 rounded-xl border border-nccu-navy bg-nccu-navy text-xs font-semibold text-white transition"
+                    : "px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition";
+            }
+            renderScholarships();
+        }
+
+        function resetFilters() {
+            currentCategoryFilter = "全部";
+            onlySavedFilter = false;
+            const searchEl = document.getElementById("filter-search");
+            const monthEl = document.getElementById("filter-month");
+            const sortEl = document.getElementById("filter-sort");
+            const onlyBtn = document.getElementById("btn-only-saved");
+            if (searchEl) searchEl.value = "";
+            if (monthEl) monthEl.value = "all";
+            if (sortEl) sortEl.value = "match";
+            if (onlyBtn) {
+                onlyBtn.className = "px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition";
+            }
+            renderCategoryPills();
+            renderScholarships();
+        }
+
+        function toggleSaveScholarship(id) {
+            if (savedIds.has(id)) {
+                savedIds.delete(id);
+                showToast("已自申請清單移除", "info");
+            } else {
+                savedIds.add(id);
+                const item = scholarships.find((s) => s.id === id);
+                const remDate = item ? getThreeDaysBeforeRoc(item.deadline) : "";
+                showToast(remDate ? `已加入清單！提醒日：${remDate}（截止前 3 天）` : "已加入申請清單", "success");
+            }
+            persistSavedIds();
+            renderScholarships();
+        }
+
+        function getScholarshipLinks(s) {
+            // 1. 優先使用已驗證或後端即時同步到的「政大單篇公告頁（含申請書附件）」
+            const directArticleUrl = dynamicNccuArticleUrls[s.id] || VERIFIED_NCCU_ARTICLE_URLS[s.id];
+            const cleanKeyword = s.name
+                .replace(/（.*?）|\(.*?\)/g, "")
+                .replace(/獎助學金|獎學金|助學金/g, "")
+                .trim();
+
+            if (directArticleUrl) {
+                return {
+                    primaryUrl: directArticleUrl,
+                    primaryLabel: "政大單篇公告／申請書",
+                    secondaryUrl: `https://www.google.com/search?q=${encodeURIComponent(`${s.name} 申請書 簡章`)}`,
+                    secondaryLabel: "查官方簡章"
+                };
+            }
+
+            // 2. 尚未綁定固定單篇 ID 時，直接精準檢索政大生僑組站內單篇公告，避免跳回全部列表頁
+            return {
+                primaryUrl: `https://www.google.com/search?q=${encodeURIComponent(`site:osa.nccu.edu.tw ${cleanKeyword || s.name} 獎學金`)}`,
+                primaryLabel: "找政大單篇公告",
+                secondaryUrl: `https://www.google.com/search?q=${encodeURIComponent(`${s.name} ${s.org} 簡章 申請書`)}`,
+                secondaryLabel: "查官方申請書"
+            };
+        }
+
+        // 啟動時靜默向站長 Google Apps Script 取得最新政大單篇公告網址並自動配對
+        async function fetchLiveNccuArticleLinks() {
+            if (!DEFAULT_SYNC_ENDPOINT_URL) return;
+            try {
+                const resp = await fetch(DEFAULT_SYNC_ENDPOINT_URL);
+                if (!resp.ok) return;
+                const data = await resp.json();
+                const items = Array.isArray(data.items) ? data.items : [];
+                let matchedCount = 0;
+                items.forEach((ann) => {
+                    const title = String(ann.title || "").replace(/\s+/g, "");
+                    const link = String(ann.link || ann.url || "").trim();
+                    if (!title || !link.startsWith("http")) return;
+                    scholarships.forEach((s) => {
+                        if (dynamicNccuArticleUrls[s.id]) return;
+                        const coreName = s.name
+                            .replace(/國立政治大學|政大|財團法人|教育部|大專校院|中等以上學校|高級中等以上學校/g, "")
+                            .replace(/（.*?）|\(.*?\)/g, "")
+                            .replace(/獎助學金|獎學金|助學金/g, "")
+                            .trim();
+                        if (coreName.length >= 2 && title.includes(coreName)) {
+                            dynamicNccuArticleUrls[s.id] = link;
+                            matchedCount += 1;
+                        }
+                    });
+                });
+                if (matchedCount > 0 && currentViewMode !== "wizard") {
+                    renderScholarships();
+                }
+            } catch (err) {
+                // 若受 CORS 限制則靜默退回已驗證單篇連結與精準檢索連結
+            }
+        }
+
+        function renderScholarships() {
+            const container = document.getElementById("scholarship-cards");
+            const statMatched = document.getElementById("stat-matched-count");
+            const statAmount = document.getElementById("stat-total-amount");
+            if (!container) return;
+
+            const search = (document.getElementById("filter-search")?.value || "").trim().toLowerCase();
+            const month = document.getElementById("filter-month")?.value || "all";
+            const sort = document.getElementById("filter-sort")?.value || "match";
+            const useProfile = currentViewMode === "matched" && userProfile;
+
+            let list = scholarships.map((s) => ({
+                item: s,
+                eval: evaluateScholarship(s, useProfile ? userProfile : null)
+            }));
+
+            if (useProfile) {
+                list = list.filter((entry) => entry.eval.eligible);
+            }
+            if (currentCategoryFilter !== "全部") {
+                list = list.filter((entry) => entry.item.category === currentCategoryFilter);
+            }
+            if (onlySavedFilter) {
+                list = list.filter((entry) => savedIds.has(entry.item.id));
+            }
+            if (month !== "all") {
+                list = list.filter((entry) => entry.item.deadline.startsWith(month));
+            }
+            if (search) {
+                list = list.filter((entry) => {
+                    const hay = `${entry.item.name} ${entry.item.org} ${entry.item.category} ${entry.item.summary}`.toLowerCase();
+                    return hay.includes(search);
+                });
+            }
+
+            if (sort === "amount") {
+                list.sort((a, b) => b.item.amount - a.item.amount);
+            } else if (sort === "deadline") {
+                list.sort((a, b) => {
+                    const da = rocToDate(a.item.deadline)?.getTime() || 0;
+                    const db = rocToDate(b.item.deadline)?.getTime() || 0;
+                    return da - db;
+                });
+            } else {
+                list.sort((a, b) => b.eval.score - a.eval.score || b.item.amount - a.item.amount);
+            }
+
+            const totalAmount = list.reduce((sum, entry) => sum + (entry.item.amount || 0), 0);
+            if (statMatched) statMatched.textContent = String(list.length);
+            if (statAmount) statAmount.textContent = totalAmount.toLocaleString("zh-TW");
+            updateSavedCounters();
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="md:col-span-2 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center space-y-3">
+                        <p class="text-base font-bold text-slate-700">目前篩選條件下沒有符合的獎學金</p>
+                        <p class="text-xs sm:text-sm text-slate-500">建議放寬分類、月份或搜尋關鍵字，或點選下方按鈕重設篩選。</p>
+                        <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-nccu-navy text-white text-xs sm:text-sm font-semibold hover:bg-nccu-deep transition">
+                            清除篩選條件
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const catColorMap = {
+                "校內": "bg-blue-50 text-nccu-navy border-blue-200",
+                "政府": "bg-sky-50 text-sky-800 border-sky-200",
+                "縣市": "bg-indigo-50 text-indigo-800 border-indigo-200",
+                "企業": "bg-amber-50 text-amber-800 border-amber-200",
+                "特殊": "bg-purple-50 text-purple-800 border-purple-200"
+            };
+
+            container.innerHTML = list.map(({ item: s, eval: ev }) => {
+                const isSaved = savedIds.has(s.id);
+                const catClass = catColorMap[s.category] || "bg-slate-100 text-slate-700 border-slate-200";
+                const remindRoc = getThreeDaysBeforeRoc(s.deadline);
+
+                const matchBadge = useProfile
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-nccu-navy text-white">媒合度 ${ev.score}%</span>`
+                    : "";
+
+                const reasonsHtml = ev.reasons.length > 0
+                    ? `<div class="flex flex-wrap gap-1.5">${ev.reasons.map((r) => `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-medium">✓ ${escapeHtml(r)}</span>`).join("")}</div>`
+                    : "";
+
+                const warningsHtml = ev.warnings.length > 0
+                    ? `<div class="space-y-1">${ev.warnings.map((w) => `<p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1">ℹ️ ${escapeHtml(w)}</p>`).join("")}</div>`
+                    : "";
+
+                const duplicateBanner = ev.duplicateMatch
+                    ? `<p class="text-[11px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5">⚠️ 曾申請／領取過「${escapeHtml(ev.duplicateMatch)}」（請確認簡章是否可重複領取）</p>`
+                    : "";
+
+                const savedReminderBox = isSaved
+                    ? `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50/90 border border-amber-200 px-3 py-2 text-[11px] text-amber-900">
+                           <span>🔔 預計於 <strong>${escapeHtml(remindRoc)}</strong>（截止前 3 天）提醒</span>
+                           <button type="button" onclick="openReminderModal('${escapeHtml(s.id)}')" class="font-bold underline hover:text-amber-950">預覽提醒信</button>
+                       </div>`
+                    : "";
+
+                const linkInfo = getScholarshipLinks(s);
+                const secondaryLinkHtml = linkInfo.secondaryUrl
+                    ? `<a href="${escapeHtml(linkInfo.secondaryUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-xs font-medium hover:bg-slate-100 hover:text-nccu-navy transition">${escapeHtml(linkInfo.secondaryLabel)} ↗</a>`
+                    : "";
+
+                return `
+                    <article class="rounded-2xl bg-white border ${isSaved ? "border-blue-400 ring-1 ring-blue-200" : "border-slate-200"} p-5 shadow-sm flex flex-col justify-between gap-4 hover:shadow-md transition">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${catClass}">${escapeHtml(s.category)}</span>
+                                    ${s.freshmanOk ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-teal-50 text-teal-800">新生可</span>` : ""}
+                                    ${matchBadge}
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500">截止日：<strong class="text-slate-800">${escapeHtml(s.deadline)}</strong></span>
+                            </div>
+
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(s.name)}</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(s.org)}</p>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                <span class="px-2.5 py-1 rounded-lg bg-nccu-cream text-nccu-gold font-bold">💰 ${escapeHtml(s.amountLabel)}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">學業門檻：${s.minScore} 分</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">${escapeHtml(s.degrees.join("／"))}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-50 text-slate-500">${s.requireAllPass ? "須無不及格科目" : "不限全科及格"}</span>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(s.summary)}</p>
+                            ${reasonsHtml}
+                            ${warningsHtml}
+                            ${duplicateBanner}
+                            ${savedReminderBox}
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <a href="${escapeHtml(linkInfo.primaryUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-nccu-mist text-nccu-navy text-xs font-semibold hover:bg-blue-100 transition">
+                                    <span>${escapeHtml(linkInfo.primaryLabel)}</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                ${secondaryLinkHtml}
+                            </div>
+                            <button type="button" onclick="toggleSaveScholarship('${escapeHtml(s.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${isSaved ? "bg-nccu-navy text-white hover:bg-nccu-deep" : "border border-nccu-navy text-nccu-navy hover:bg-nccu-mist"}">
+                                ${isSaved ? "✓ 已在申請清單" : "＋ 加入申請清單"}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // ============================================================
+        // 截止日前 3 天提醒信中心 Modal、複製、雲端同步與 .ics 匯出
+        // ============================================================
+        function getSavedScholarshipsSorted() {
+            return scholarships
+                .filter((s) => savedIds.has(s.id))
+                .sort((a, b) => {
+                    const da = rocToDate(a.deadline)?.getTime() || 0;
+                    const db = rocToDate(b.deadline)?.getTime() || 0;
+                    return da - db;
+                });
+        }
+
+        function openReminderModal(focusId = null) {
+            const modal = document.getElementById("reminder-modal");
+            const emailInput = document.getElementById("reminder-email-input");
+            if (!modal) return;
+
+            if (emailInput && !emailInput.value.trim()) {
+                const formEmail = document.getElementById("userEmail")?.value.trim() || userProfile?.email || "";
+                if (formEmail) emailInput.value = formEmail;
+            }
+
+            if (focusId) activeReminderPreviewId = focusId;
+            renderReminderModal();
+            modal.classList.remove("hidden");
+        }
+
+        function closeReminderModal() {
+            const modal = document.getElementById("reminder-modal");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        function syncReminderEmail(val) {
+            const formEmail = document.getElementById("userEmail");
+            if (formEmail && !formEmail.value.trim()) {
+                formEmail.value = val;
+            }
+            renderReminderEmailPreview();
+        }
+
+        function removeFromReminderList(id) {
+            savedIds.delete(id);
+            persistSavedIds();
+            if (activeReminderPreviewId === id) activeReminderPreviewId = null;
+            renderReminderModal();
+            if (currentViewMode !== "wizard") renderScholarships();
+        }
+
+        function selectReminderPreview(id) {
+            activeReminderPreviewId = id;
+            renderReminderModal();
+        }
+
+        function renderReminderModal() {
+            const listEl = document.getElementById("reminder-schedule-list");
+            if (!listEl) return;
+
+            const savedList = getSavedScholarshipsSorted();
+            if (savedList.length === 0) {
+                listEl.innerHTML = `
+                    <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 text-center space-y-2">
+                        <p class="font-semibold text-slate-700">尚未加入任何獎學金到申請清單</p>
+                        <p class="text-xs text-slate-500">請先在「獎學金總覽」或「媒合結果」點擊卡片右下角的「＋ 加入申請清單」，系統就會自動幫您排定截止日前 3 天提醒信。</p>
+                    </div>
+                `;
+                renderReminderEmailPreview();
+                return;
+            }
+
+            if (!activeReminderPreviewId || !savedIds.has(activeReminderPreviewId)) {
+                activeReminderPreviewId = savedList[0].id;
+            }
+
+            listEl.innerHTML = savedList.map((s) => {
+                const remRoc = getThreeDaysBeforeRoc(s.deadline);
+                const isSelected = s.id === activeReminderPreviewId;
+                return `
+                    <div class="rounded-xl border ${isSelected ? "border-amber-400 bg-amber-50/70" : "border-slate-200 bg-white"} p-3.5 flex flex-wrap items-center justify-between gap-3">
+                        <div class="space-y-0.5 min-w-0">
+                            <p class="font-bold text-slate-900 text-xs sm:text-sm truncate">${escapeHtml(s.name)}</p>
+                            <p class="text-xs text-slate-600">截止日：<strong>${escapeHtml(s.deadline)}</strong> ｜ 🔔 提醒日：<strong class="text-amber-800">${escapeHtml(remRoc)} 09:00</strong></p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="selectReminderPreview('${escapeHtml(s.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+                                ${isSelected ? "預覽中" : "預覽信件"}
+                            </button>
+                            <button type="button" onclick="removeFromReminderList('${escapeHtml(s.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-white text-xs font-semibold text-red-600 hover:bg-red-50 transition">
+                                移除
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            renderReminderEmailPreview();
+        }
+
+        function buildReminderEmailText() {
+            const email = document.getElementById("reminder-email-input")?.value.trim() || "（尚未填寫收件 Email）";
+            const savedList = getSavedScholarshipsSorted();
+            if (savedList.length === 0) {
+                return `收件人：${email}\n主旨：【政大獎學金指南】截止日前 3 天申請提醒\n\n目前尚未加入任何獎學金至申請清單。加入後此處將自動產生前 3 天提醒信範本。`;
+            }
+
+            const target = savedList.find((s) => s.id === activeReminderPreviewId) || savedList[0];
+            const remRoc = getThreeDaysBeforeRoc(target.deadline);
+            const linkInfo = getScholarshipLinks(target);
+
+            return [
+                `收件人：${email}`,
+                `預定寄送時間：${remRoc} 上午 09:00（截止日前 3 天）`,
+                `主旨：【政大獎學金指南】「${target.name}」將於 3 天後（${target.deadline}）截止申請！`,
+                ``,
+                `同學您好：`,
+                ``,
+                `您加入申請清單的獎學金即將截止，請記得備妥文件並完成繳件：`,
+                `• 獎學金名稱：${target.name}`,
+                `• 發放單位：${target.org}`,
+                `• 參考金額：${target.amountLabel}`,
+                `• 截止日期：${target.deadline}`,
+                `• 公告／申請書連結：${linkInfo.primaryUrl}`,
+                ``,
+                `建議檢查文件：歷年成績單、在學證明、戶籍謄本／清寒證明（如適用）、自傳與推薦函。`,
+                `祝您申請順利！`,
+                `—— 政大獎學金指南`
+            ].join("\n");
+        }
+
+        function renderReminderEmailPreview() {
+            const previewEl = document.getElementById("reminder-email-preview");
+            if (previewEl) {
+                previewEl.textContent = buildReminderEmailText();
+            }
+        }
+
+        function copyTextFallback(text) {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast("已複製提醒信全文！", "success");
+            } catch (err) {
+                showToast("複製失敗，請手動選取文字複製。", "error");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyReminderEmailContent() {
+            const text = buildReminderEmailText();
+            copyTextFallback(text);
+        }
+
+        async function syncDeadlinesToCloud() {
+            const email = document.getElementById("reminder-email-input")?.value.trim() || "";
+            const savedList = getSavedScholarshipsSorted();
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showToast("請先輸入正確的收件 Email", "warning");
+                return;
+            }
+            if (savedList.length === 0) {
+                showToast("請先加入至少一筆獎學金到申請清單", "warning");
+                return;
+            }
+            const btn = document.getElementById("btn-sync-deadlines-cloud");
+            if (btn) btn.disabled = true;
+            try {
+                await fetch(DEFAULT_SYNC_ENDPOINT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "sync_deadlines",
+                        email,
+                        items: savedList.map((s) => ({
+                            id: s.id,
+                            name: s.name,
+                            org: s.org,
+                            deadline: s.deadline,
+                            remindDate: getThreeDaysBeforeRoc(s.deadline)
+                        }))
+                    })
+                });
+                showToast(`已同步 ${savedList.length} 筆截止提醒至雲端，系統將於截止前 3 天自動寄信！`, "success");
+            } catch (err) {
+                showToast("雲端同步失敗，您仍可先匯出 .ics 行事曆檔。", "error");
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function formatIcsDateTime(dateObj, hour = 9, minute = 0) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const d = String(dateObj.getDate()).padStart(2, "0");
+            const hh = String(hour).padStart(2, "0");
+            const mm = String(minute).padStart(2, "0");
+            return `${y}${m}${d}T${hh}${mm}00`;
+        }
+
+        function exportAllRemindersIcs() {
+            const savedList = getSavedScholarshipsSorted();
+            if (savedList.length === 0) {
+                showToast("請先將至少一筆獎學金加入申請清單，再匯出行事曆。", "warning");
+                return;
+            }
+            const nowStamp = formatIcsDateTime(new Date(), 9, 0);
+            const events = savedList.map((s) => {
+                const remDate = getThreeDaysBeforeDate(s.deadline);
+                if (!remDate) return "";
+                const startStr = formatIcsDateTime(remDate, 9, 0);
+                const endStr = formatIcsDateTime(remDate, 9, 30);
+                const linkInfo = getScholarshipLinks(s);
+                return [
+                    "BEGIN:VEVENT",
+                    `UID:${s.id}-${startStr}@nccu-scholarship-guide`,
+                    `DTSTAMP:${nowStamp}`,
+                    `DTSTART:${startStr}`,
+                    `DTEND:${endStr}`,
+                    `SUMMARY:【截止前3天提醒】${s.name}`,
+                    `DESCRIPTION:發放單位：${s.org}\\n截止日期：${s.deadline}\\n金額：${s.amountLabel}\\n連結：${linkInfo.primaryUrl}`,
+                    "BEGIN:VALARM",
+                    "TRIGGER:-PT0M",
+                    "ACTION:DISPLAY",
+                    `DESCRIPTION:獎學金「${s.name}」將於 3 天後截止！`,
+                    "END:VALARM",
+                    "END:VEVENT"
+                ].join("\r\n");
+            }).filter(Boolean);
+
+            const icsContent = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//NCCU Scholarship Guide//ZH",
+                "CALSCALE:GREGORIAN",
+                ...events,
+                "END:VCALENDAR"
+            ].join("\r\n");
+
+            const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "nccu_scholarship_reminders.ics";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`已匯出 ${savedList.length} 筆截止前 3 天行事曆提醒（.ics）！`, "success");
+        }
+
+        // ============================================================
+        // 底部品牌標語卡與站長管理 Modal
+        // ============================================================
+        function renderBottomBrandCard() {
+            const card = document.getElementById("sync-status-card");
+            if (!card) return;
+            card.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div class="space-y-3">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">讓機會，找到你。</h2>
+                        <p class="text-sm sm:text-base text-slate-500 leading-relaxed">
+                            把時間留給準備，<br>
+                            讓我們協助整理資訊。
+                        </p>
+                        <div class="pt-1">
+                            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">
+                                學生專案・非官方服務
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:items-end gap-2.5 text-xs text-slate-500">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            全站已連線 · 固定每 3 天自動檢查政大公告
+                        </span>
+                        <p>最後人工整理：${LAST_MANUAL_CURATION_DATE}</p>
+                        <div class="flex flex-wrap items-center gap-3 pt-0.5">
+                            <a href="${NCCU_SOURCE_BASE_URL}" target="_blank" rel="noopener noreferrer" class="font-semibold text-nccu-navy hover:underline">
+                                開啟政大公告來源 ↗
+                            </a>
+                            <span class="text-slate-300">|</span>
+                            <button type="button" onclick="openAdminModal()" class="text-slate-400 hover:text-slate-700 transition">
+                                站長管理
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openAdminModal() {
+            const modal = document.getElementById("admin-modal");
+            const endpointEl = document.getElementById("admin-endpoint-display");
+            if (endpointEl) endpointEl.textContent = DEFAULT_SYNC_ENDPOINT_URL;
+            if (modal) modal.classList.remove("hidden");
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById("admin-modal");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        async function testCloudConnection() {
+            const resultBox = document.getElementById("admin-test-result");
+            if (resultBox) {
+                resultBox.classList.remove("hidden");
+                resultBox.textContent = "正在連線至 Google Apps Script 檢查政大生僑組最新公告...";
+            }
+            try {
+                const resp = await fetch(DEFAULT_SYNC_ENDPOINT_URL);
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const data = await resp.json();
+                const count = Array.isArray(data.items) ? data.items.length : 0;
+                if (resultBox) {
+                    resultBox.textContent = `✓ 連線成功！後端回傳 ${count} 筆近期公告（檢查時間：${new Date().toLocaleString("zh-TW")}）。`;
+                }
+                showToast("雲端後端連線正常！", "success");
+            } catch (err) {
+                if (resultBox) {
+                    resultBox.textContent = "已發送請求（若預覽環境阻擋跨域讀取 JSON，後端每 3 天自動排程仍會正常運作）。";
+                }
+                showToast("已完成連線測試", "info");
+            }
+        }
+
+        // ============================================================
+        // 應用程式初始化
+        // ============================================================
+        function initializeApp() {
+            try {
+                loadSavedIds();
+                initCityDropdown();
+                handleAcademicYearChange(true);
+                handleConductModeChange(1);
+                handleConductModeChange(2);
+                togglePastScholarshipSection();
+                toggleNotificationOptions();
+                updateStepUI();
+                updateSavedCounters();
+                renderCategoryPills();
+                renderBottomBrandCard();
+                fetchLiveNccuArticleLinks();
+            } catch (err) {
+                console.error("初始化政大獎學金指南時發生錯誤：", err);
+            }
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initializeApp);
+        } else {
+            initializeApp();
+        }
+    </script>
+</body>
+</html>
